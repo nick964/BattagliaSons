@@ -207,31 +207,6 @@ function ParallaxCTA() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setFormStatus("submitting");
-
-    const form = e.currentTarget;
-    const data = {
-      firstName: (form.elements.namedItem("firstName") as HTMLInputElement).value,
-      lastName: (form.elements.namedItem("lastName") as HTMLInputElement).value,
-      email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
-    };
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      setFormStatus(res.ok ? "success" : "error");
-    } catch {
-      setFormStatus("error");
-    }
-  }
 
   return (
     <>
@@ -522,9 +497,9 @@ export default function Home() {
               <p className="mx-auto mt-4 max-w-2xl font-serif text-gray-600">
                 Ready to tackle your electrical needs with precision and care.
                 Whether you&apos;re in Philadelphia, New Jersey, or Delaware,
-                our team is here to provide expert service and solutions. Fill
-                out the form below to get in touch with us — we will respond
-                promptly to address your needs and schedule your service.
+                our team is here to provide expert service and solutions. Give us
+                a call or send an email — we will respond promptly to address
+                your needs and schedule your service.
               </p>
             </div>
 
@@ -574,56 +549,40 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Contact Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <input
-                    type="text"
-                    name="firstName"
-                    placeholder="First Name"
-                    required
-                    className="rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#54b435] focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    name="lastName"
-                    placeholder="Last Name"
-                    required
-                    className="rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#54b435] focus:outline-none"
-                  />
-                </div>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#54b435] focus:outline-none"
-                />
-                <textarea
-                  name="message"
-                  placeholder="Message"
-                  rows={5}
-                  required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#54b435] focus:outline-none"
-                />
-                {formStatus === "success" && (
-                  <p className="text-sm font-semibold text-[#54b435]">
-                    Message sent! We&apos;ll be in touch soon.
-                  </p>
-                )}
-                {formStatus === "error" && (
-                  <p className="text-sm font-semibold text-red-500">
-                    Something went wrong. Please try again or call us directly.
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  disabled={formStatus === "submitting" || formStatus === "success"}
-                  className="rounded-full bg-[#54b435] px-8 py-3 font-bold text-white transition-colors hover:bg-[#379237] disabled:opacity-60"
+              {/* Reach Out */}
+              <div className="rounded-2xl bg-[#edfbe2] p-8 md:p-10">
+                <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
+                  Get in Touch
+                </p>
+                <h3 className="text-2xl font-black text-gray-900 md:text-3xl">
+                  Reach out today
+                </h3>
+                <p className="mt-4 font-serif text-gray-600">
+                  Send us an email with a few details about your project and
+                  we&apos;ll get back to you promptly with next steps.
+                </p>
+                <a
+                  href="mailto:nick@battagliasonselectric.com"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-3 break-all rounded-full bg-[#54b435] px-6 py-4 text-center text-base font-bold text-white transition-colors hover:bg-[#379237] sm:text-lg"
                 >
-                  {formStatus === "submitting" ? "Sending…" : "Contact Us"}
-                </button>
-              </form>
+                  <svg
+                    className="h-5 w-5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                  </svg>
+                  nick@battagliasonselectric.com
+                </a>
+                <p className="mt-4 text-center text-sm text-gray-500">
+                  Prefer to talk? Call{" "}
+                  <a href="tel:2676933125" className="font-semibold text-[#54b435] hover:underline">
+                    267-693-3125
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
         </section>
