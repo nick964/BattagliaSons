@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
-import { Lato, Lora } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 import "./globals.css";
 
-const lato = Lato({
-  weight: ["400", "700", "900"],
+const jakarta = Plus_Jakarta_Sans({
+  weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-lato",
+  variable: "--font-jakarta",
 });
 
-const lora = Lora({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-lora",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
-  title: "Battaglia & Sons Electric | Electrical Services in the Tri-State Area",
+  title: {
+    default: "Battaglia & Sons Electric | Commercial & Industrial Electrical Contractor — PA, NJ, DE",
+    template: "%s | Battaglia & Sons Electric",
+  },
   description:
-    "Expert electrical solutions across Philadelphia, New Jersey, and Delaware. Repairs, installations, and upgrades with precision and care. Call 267-693-3125.",
+    "Certified WBE commercial & industrial electrical contractor serving Philadelphia and the Tri-State area (PA, NJ, DE). Power distribution, switchgear & MCC, lighting, and backup power. Call 267-693-3125.",
 };
 
 export default function RootLayout({
@@ -27,8 +32,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lato.variable} ${lora.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={`${jakarta.variable} ${inter.variable}`}>
+      <head>
+        {/* Icon font used throughout the redesign; display=block avoids flashing ligature names.
+            Loaded once in the root layout, so it applies to every route. */}
+        {/* eslint-disable-next-line @next/next/google-font-display, @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+        />
+      </head>
+      <body className="font-sans antialiased bg-white text-slate-900">
+        <SiteHeader />
+        <main className="w-full pt-[120px] bg-white">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
