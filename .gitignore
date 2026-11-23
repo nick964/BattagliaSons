@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original phone photos (contain EXIF/GPS) — converted copies live in public/images/projects
+/photo-originals

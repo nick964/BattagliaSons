@@ -2,16 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "./components/Icon";
 import RfqForm from "./components/forms/RfqForm";
-import { EMAIL_PRIMARY, EMAIL_ESTIMATING, PHONE_DISPLAY, PHONE_HREF, mailto } from "./lib/site";
+import { EMAIL_PRIMARY, EMAIL_ESTIMATING, PHONE_DISPLAY, PHONE_HREF, QUOTE_HREF, mailto } from "./lib/site";
+import { PROJECTS } from "./lib/projects";
 
 const HERO_IMAGE = "/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.png";
 
-const RECENT_WORK = [
-  { img: "/images/redesign/electrician-team-inspecting-industrial-control-panel-warehouse.png", sector: "Industrial Manufacturing", title: "Greater Philadelphia Manufacturing Plant", location: "Camden County, NJ" },
-  { img: "/images/redesign/female-electrician-testing-high-voltage-switchgear-multimeter.png", sector: "Healthcare", title: "Regional Medical Clinic", location: "Wilmington, DE" },
-  { img: "/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.png", sector: "Retail & Mixed-Use", title: "Multi-Tenant Commercial Center", location: "King of Prussia, PA" },
-  { img: "/images/redesign/two-electricians-terminating-cables-generator-transformer-yard.png", sector: "Power & Backup", title: "Generator & Transformer Tie-In", location: "Philadelphia, PA" },
-];
+// Featured project first, then the rest in their /projects order.
+const RECENT_WORK = [...PROJECTS.filter((p) => p.featured), ...PROJECTS.filter((p) => !p.featured)].slice(0, 4);
 
 const STATS = [
   { value: "25+", label: "Years Regional Legacy", accent: true },
@@ -20,56 +17,42 @@ const STATS = [
   { value: "3", label: "States Licensed", accent: false },
 ];
 
+// Trimmed to work backed by real projects (see app/lib/projects.ts).
 const CAPABILITIES = [
   {
     img: "/images/redesign/electrician-bending-conduit-with-pipe-bender-construction-site.png",
     alt: "Electrician bending conduit on a commercial construction site",
-    badge: "High Voltage • 480V/277V",
-    kicker: "Distribution Infrastructure",
-    title: "Power Distribution & Utility Service",
-    body: "Service upgrades, transformers, busway, and conduit feeds.",
-    footer: "Commercial • Industrial",
+    badge: "Commercial • Healthcare",
+    kicker: "Power",
+    title: "Power Distribution",
+    body: "Power distribution, branch circuits, and controls wiring for offices, facilities, and HVAC systems.",
+    footer: "Offices • Facilities",
   },
   {
-    img: "/images/redesign/gloved-hands-testing-control-panel-contactors-multimeter-probes.jpg",
-    alt: "Gloved hands testing control panel contactors with meter probes",
-    badge: "Control • Automation",
-    kicker: "Switchgear Engineering",
-    title: "MCC, Panel Upgrades & Switchgear",
-    body: "Switchboard retrofits, MCCs, breaker testing, and surge protection.",
-    footer: "Industrial • Manufacturing",
+    img: "/images/projects/new_patient_tower/new-patient-tower-cable-tray-02.webp",
+    alt: "Cable tray carrying color-coded cabling above a doorway at the CHOP New Patient Tower",
+    badge: "Low-Voltage",
+    kicker: "Infrastructure",
+    title: "Cable Tray & Low-Voltage Systems",
+    body: "Cable tray, security and access control, and nurse call systems.",
+    footer: "Healthcare • Commercial",
   },
   {
     img: "/images/redesign/vintage-edison-bulb-pendant-lights-dark-interior.jpg",
     alt: "Pendant lighting installed in a commercial interior",
-    badge: "Lighting • Architectural",
-    kicker: "Efficiency Upgrades",
-    title: "Commercial Lighting & Controls",
-    body: "High-bay LED, site lighting, dimming controls, and egress lighting.",
-    footer: "Corporate • Logistics",
-  },
-];
-
-const SECONDARY_CAPABILITIES = [
-  {
-    icon: "troubleshoot",
-    img: "/images/redesign/safety-inspection.jpg",
-    title: "Safety Audits & Code Checks",
-    body: "Infrared scans, arc flash studies, and code sign-offs.",
-  },
-  {
-    icon: "power",
-    img: "/images/redesign/two-electricians-terminating-cables-generator-transformer-yard.png",
-    title: "Backup Power & Generators",
-    body: "Generators, transfer switches, and UPS systems.",
+    badge: "Interior • Exterior",
+    kicker: "Lighting",
+    title: "Lighting & Exterior Power",
+    body: "Interior lighting, plus weather-rated power and lighting for outdoor spaces.",
+    footer: "Indoor • Outdoor",
   },
 ];
 
 const WHY = [
   {
     icon: "workspace_premium",
-    title: "Accredited & Certified",
-    body: "NEC, NFPA 70E, and local code, every job.",
+    title: "Licensed & Accredited",
+    body: "Licensed master electricians and OSHA-trained crews. NEC, NFPA 70E, and local code, every job.",
   },
   {
     icon: "precision_manufacturing",
@@ -151,7 +134,7 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-sm font-label-md text-label-md text-slate-200">
             {[
-              ["workspace_premium", "Certified WBE"],
+              ["workspace_premium", "100% Woman Owned"],
               ["verified_user", "Licensed PA • NJ • DE"],
               ["engineering", "Master Electricians"],
             ].map(([icon, text]) => (
@@ -272,22 +255,31 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
             {RECENT_WORK.map((w) => (
-              <Link key={w.title} href="/projects" className="group relative h-80 rounded-xl overflow-hidden bg-slate-900">
+              <Link key={w.slug} href="/projects" className="group relative h-96 rounded-xl overflow-hidden bg-slate-900">
                 <Image
-                  src={w.img}
-                  alt={w.title}
+                  src={w.cover.src}
+                  alt={w.cover.alt}
                   fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className={`object-cover ${w.cover.position ?? ""} transition-transform duration-500 group-hover:scale-105`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent" />
+                {w.status && (
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-emerald-600 text-white font-label-sm text-label-sm uppercase tracking-wider font-semibold px-space-sm py-space-xs rounded">
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    {w.status}
+                  </span>
+                )}
                 <div className="absolute bottom-0 left-0 right-0 p-space-lg">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-emerald-300 font-semibold">{w.sector}</span>
                   <h3 className="font-headline-sm text-headline-sm text-white leading-snug">{w.title}</h3>
-                  <span className="font-body-sm text-body-sm text-slate-300 flex items-center gap-1">
-                    <Icon name="location_on" className="text-[15px]" />
-                    {w.location}
-                  </span>
+                  <p className="font-body-sm text-body-sm text-slate-200 mt-1 line-clamp-3">{w.summary}</p>
+                  {w.location && (
+                    <span className="font-body-sm text-body-sm text-slate-300 flex items-center gap-1 mt-1">
+                      <Icon name="location_on" className="text-[15px]" />
+                      {w.location}
+                    </span>
+                  )}
                 </div>
               </Link>
             ))}
@@ -299,14 +291,14 @@ export default function Home() {
       <section className="w-full bg-white py-space-3xl" id="services-matrix">
         <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
           <div className="text-center max-w-3xl mx-auto mb-space-xl">
-            <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">How We Meet Enterprise Needs</span>
-            <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight">Commercial &amp; Industrial Capabilities</h2>
+            <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">What We Do</span>
+            <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight">Our Electrical Services</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
             {CAPABILITIES.map((c) => (
               <Link
                 key={c.title}
-                href="/services"
+                href={QUOTE_HREF}
                 className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden flex flex-col group hover:bg-white hover:shadow-lg hover:border-emerald-600 transition-all"
               >
                 <div className="relative w-full h-56 overflow-hidden">
@@ -332,21 +324,6 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="mt-space-lg grid grid-cols-1 md:grid-cols-2 gap-space-lg">
-            {SECONDARY_CAPABILITIES.map((c) => (
-              <Link key={c.title} href="/services" className="group relative h-56 rounded-xl overflow-hidden bg-slate-900">
-                <Image src={c.img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-transparent" />
-                <div className="absolute inset-0 p-space-lg flex flex-col justify-end max-w-sm">
-                  <div className="flex items-center gap-space-sm mb-space-xs text-emerald-400">
-                    <Icon name={c.icon} className="text-[24px]" />
-                    <h4 className="font-headline-sm text-headline-sm text-white uppercase text-[18px]">{c.title}</h4>
-                  </div>
-                  <p className="font-body-sm text-body-sm text-slate-200">{c.body}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -360,7 +337,7 @@ export default function Home() {
               </span>
               <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight mb-space-md">Why Enterprise Leaders Partner With Us</h2>
               <p className="font-body-md text-body-md text-slate-600 mb-space-lg leading-relaxed">
-                Woman-owned leadership and master electricians, led in the field by Nick Battaglia.
+                100% woman-owned leadership, with licensed master electricians in the field.
               </p>
               <div className="relative h-72 lg:h-80 rounded-xl overflow-hidden shadow-sm mb-space-lg">
                 <Image
@@ -372,7 +349,7 @@ export default function Home() {
                 />
               </div>
               <div className="flex flex-wrap gap-space-xs font-label-sm text-label-sm text-slate-700 font-semibold">
-                {["CERTIFIED WBE", "PA LICENSED", "NJ CONTRACTOR", "DE CERTIFIED", "NECA • IBEW NETWORK"].map((t) => (
+                {["100% WOMAN OWNED", "PA LICENSED", "NJ CONTRACTOR", "DE CERTIFIED", "NECA • IBEW NETWORK"].map((t) => (
                   <span key={t} className="bg-white border border-slate-200 rounded px-space-sm py-space-xs">
                     {t}
                   </span>
@@ -463,7 +440,7 @@ export default function Home() {
                   <div className="flex items-start gap-space-md p-space-md bg-white border border-slate-200 rounded-xl shadow-sm">
                     <Icon name="mail" className="text-emerald-600 text-[24px] mt-0.5" />
                     <div className="min-w-0">
-                      <span className="font-label-sm text-label-sm uppercase text-slate-500 block">Principal Inquiries • Nick Battaglia</span>
+                      <span className="font-label-sm text-label-sm uppercase text-slate-500 block">Principal Inquiries • Marissa Battaglia</span>
                       <a className="font-headline-sm text-headline-sm text-slate-900 hover:text-emerald-600 transition-colors text-[18px] break-all" href={mailto(EMAIL_PRIMARY)}>
                         {EMAIL_PRIMARY}
                       </a>

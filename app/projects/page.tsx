@@ -71,7 +71,7 @@ export default function ProjectsPage() {
                   <Icon name="verified" className="text-[20px]" />
                 </div>
                 <div>
-                  <p className="font-label-md text-label-md font-bold text-on-surface">WBE Certified Contractor</p>
+                  <p className="font-label-md text-label-md font-bold text-on-surface">100% Woman Owned Contractor</p>
                   <p className="font-label-sm text-label-sm text-on-surface-variant">Class-A Licensed • NECA • IBEW</p>
                 </div>
               </div>

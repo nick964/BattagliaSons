@@ -19,7 +19,7 @@ export default function SiteFooter() {
             </p>
             <div className="inline-flex items-center gap-space-sm font-label-sm text-label-sm text-emerald-900 bg-emerald-50 border border-emerald-200 rounded px-space-md py-space-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              <span>CERTIFIED WBE • LICENSED &amp; INSURED MASTER ELECTRICIAN</span>
+              <span>100% WOMAN OWNED • LICENSED &amp; INSURED MASTER ELECTRICIAN</span>
             </div>
           </div>
 

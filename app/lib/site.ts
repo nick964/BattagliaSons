@@ -6,7 +6,7 @@ export const PHONE_HREF = "tel:2676933125";
  * (estimating@/field@/safety@battagliaandsons.com). Until those aliases exist on
  * battagliasonselectric.com, every role routes to the inbox that works today.
  */
-export const EMAIL_PRIMARY = "nick@battagliasonselectric.com";
+export const EMAIL_PRIMARY = "marissa@battagliasonselectric.com";
 export const EMAIL_ESTIMATING = EMAIL_PRIMARY;
 export const EMAIL_SAFETY = EMAIL_PRIMARY;
 export const EMAIL_COMPLIANCE = EMAIL_PRIMARY;
@@ -22,26 +22,25 @@ export const LICENSES = [
   { state: "Delaware", abbr: "DE", number: "DE Lic #T1-0008432" },
 ] as const;
 
+// The services page is hidden for now (moved to app/_services, which Next.js doesn't route; /services redirects home).
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Commercial & Industrial Services" },
   { href: "/about", label: "About & Legacy" },
   { href: "/projects", label: "Projects / Portfolio" },
   { href: "/safety", label: "Safety & Accreditations" },
 ] as const;
 
 /*
- * Leadership as named in the redesign mockups. Verify before launch —
- * the owner's name came from the design file, not from the brief.
+ * Marissa Battaglia owns the business; she is not in the field day to day.
+ * The field principal is intentionally unnamed.
  */
 export const OWNER = {
-  name: "Elena Battaglia",
-  title: "President & Chief Executive Officer",
+  name: "Marissa Battaglia",
+  title: "Owner",
   photo: "/images/redesign/owner-placeholder.jpg", // placeholder until the final portrait is supplied
 } as const;
 
 export const FIELD_PRINCIPAL = {
-  name: "Nick Battaglia",
   title: "Field Principal & Technical Director",
 } as const;
 

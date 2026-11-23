@@ -6,7 +6,7 @@ import { EMAIL_COMPLIANCE, EMAIL_ESTIMATING, EMAIL_SAFETY, LICENSES, METRICS, OW
 export const metadata: Metadata = {
   title: "Safety & Accreditations",
   description:
-    "250,000+ field hours without a lost-time incident, 0.72 EMR, WBE certification, OSHA 30/10, NFPA 70E arc flash compliance and $5M bonding & liability coverage.",
+    "250,000+ field hours without a lost-time incident, 0.72 EMR, 100% woman-owned, OSHA 30/10, NFPA 70E arc flash compliance and $5M bonding & liability coverage.",
 };
 
 /*
@@ -27,12 +27,9 @@ const CREDENTIALS: Credential[] = [
   {
     icon: "diversity_3",
     kicker: "Diversity & Inclusion",
-    title: "Certified WBE Enterprise",
-    body: "Nationally and state-recognized Woman-Owned Business Enterprise. Helping general contractors and public entities meet and surpass diverse subcontracting compliance goals.",
-    rows: [
-      { label: "Certification", value: "WBENC Certified" },
-      { label: "Public Utilization", value: "Prime / Sub Eligible", accent: true },
-    ],
+    title: "100% Woman Owned",
+    body: "Battaglia & Sons is a 100% woman-owned business, led by owner Marissa Battaglia.",
+    rows: [{ label: "Ownership", value: "100% Woman Owned", accent: true }],
   },
   {
     icon: "health_and_safety",
@@ -109,7 +106,6 @@ const PILLARS = [
 const PACKET_ITEMS = [
   "Current Year OSHA 300 / 300A Logs",
   "W-9 & Certificate of Insurance (COI)",
-  "WBE State / WBENC Certificates",
   "PA, NJ, DE Master Licenses",
 ];
 
@@ -118,7 +114,7 @@ const DOC_MATRIX = [
   ["General Liability Coverage", "$2M / $4M Agg."],
   ["Excess Umbrella Coverage", "$5,000,000"],
   ["Bonding & Liability Capacity", METRICS.bonding],
-  ["Enterprise Diversity Type", "WBE Certified"],
+  ["Ownership", "100% Woman Owned"],
 ];
 
 export default function SafetyPage() {
@@ -385,10 +381,10 @@ export default function SafetyPage() {
                 img: OWNER.photo,
                 name: OWNER.name,
                 title: `${OWNER.title} • Quality & Risk`,
-                body: "Manages WBE compliance reporting, submittal packets, surety underwriting, and client certificate requirements for institutional accounts.",
+                body: "Manages compliance reporting, submittal packets, surety underwriting, and client certificate requirements for institutional accounts.",
                 ext: "Ext. 101",
                 email: EMAIL_COMPLIANCE,
-                subject: "WBE / Compliance Documentation Request",
+                subject: "Compliance Documentation Request",
               },
             ].map((p) => (
               <div key={p.name} className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-md items-start">

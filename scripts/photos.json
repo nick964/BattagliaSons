@@ -1,0 +1,32 @@
+{
+  "_comment": "Maps original photos in /photo-originals/<folder>/ to output names. 'hold: true' converts the photo into /photo-originals/_review/<folder>/ (not deployed) instead of public/. Unlisted files get <folder>-NN.webp.",
+  "folders": {
+    "delawareriver": {
+      "slug": "delaware-river-waterfront",
+      "photos": {
+        "IMG_0135.heic": { "name": "delaware-river-waterfront-conference-room-01" },
+        "IMG_0130.heic": { "name": "delaware-river-waterfront-conference-room-02", "hold": true, "reason": "laptops, papers and a coffee cup on the table" }
+      }
+    },
+    "morgan_center": {
+      "slug": "morgan-center",
+      "photos": {
+        "IMG_5282.heic": { "name": "morgan-center-lab-conduit-01" },
+        "IMG_5278.heic": { "name": "morgan-center-lab-conduit-02" },
+        "IMG_5281.heic": { "name": "morgan-center-gas-monitor-03", "hold": true, "reason": "emergency procedures poster with phone numbers; active lab interior" }
+      }
+    },
+    "new_patient_tower": {
+      "slug": "new-patient-tower",
+      "photos": {
+        "BC4918B5-B443-4C41-B446-10AF0B2D02D2.heic": { "name": "new-patient-tower-conduit-corridor-01" },
+        "3BB60E61-2838-4DED-97BC-82997244A2E2.heic": { "name": "new-patient-tower-conduit-corridor-02", "hold": true, "reason": "partial worker in hi-vis at left edge" },
+        "cabletray.HEIC": { "name": "new-patient-tower-cable-tray-01" },
+        "cabletray2.HEIC": { "name": "new-patient-tower-cable-tray-02" },
+        "cabletray3.HEIC": { "name": "new-patient-tower-cable-tray-03" },
+        "IMG_0141.jpeg": { "name": "new-patient-tower-conduit-bends-01" },
+        "IMG_0184.JPG": { "name": "new-patient-tower-access-control-enclosures-01", "hold": true, "reason": "close-up of access-control power enclosures at an active hospital" }
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@ import { EMAIL_ESTIMATING, FIELD_PRINCIPAL, METRICS, OWNER, PHONE_DISPLAY, PHONE
 export const metadata: Metadata = {
   title: "About & Legacy",
   description:
-    "Certified WBE leadership and Master Electrician field principal Nick Battaglia — three decades of commercial and industrial electrical contracting across PA, NJ and DE.",
+    "100% woman-owned commercial and industrial electrical contractor — three decades of experience across PA, NJ and DE.",
 };
 
 const MILESTONES = [
@@ -25,9 +25,9 @@ const MILESTONES = [
   },
   {
     year: "2018",
-    title: "WBE Certification",
-    body: `${OWNER.name} assumes executive leadership. Certified officially as a Woman-Owned Enterprise (WBE/WBENC), opening major institutional and public infrastructure prime-bid lanes.`,
-    proof: "WBENC & State Level Accreditations",
+    title: "Woman-Owned Leadership",
+    body: `${OWNER.name} assumes ownership, making Battaglia & Sons a 100% woman-owned electrical contractor.`,
+    proof: "100% Woman Owned",
   },
   {
     year: "Present",
@@ -65,7 +65,7 @@ const VALUES = [
 ];
 
 const CREDENTIALS = [
-  { icon: "workspace_premium", title: "WBENC Certified", body: "Women-Owned Small Business Enterprise" },
+  { icon: "workspace_premium", title: "100% Woman Owned", body: "Woman-Owned Small Business" },
   { icon: "electric_meter", title: "Master Licensure", body: "Tri-State Master Electrician Certifications" },
   { icon: "shield", title: "NECA & IBEW", body: "Signatory Quality Labor Agreement" },
 ];
@@ -73,62 +73,6 @@ const CREDENTIALS = [
 export default function AboutPage() {
   return (
     <div className="flex flex-col w-full">
-      {/* Hero */}
-      <section className="relative w-full bg-surface-container-low px-margin py-space-xl overflow-hidden">
-        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-secondary-container/30 blur-3xl pointer-events-none" />
-        <div className="absolute -left-20 bottom-0 w-80 h-80 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="flex items-center gap-space-sm mb-space-sm">
-            <span className="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase tracking-wider text-primary bg-surface-container-lowest px-space-md py-space-xs rounded-full shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-primary" />
-              Family Heritage • Enterprise Scale
-            </span>
-            <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest hidden sm:inline">Tri-State Corridor</span>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight max-w-4xl">
-                Leadership &amp; Multi-Decade Craftsmanship in Commercial Electrical Infrastructure
-              </h1>
-              <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-md max-w-2xl">
-                Philadelphia-rooted since the early 1990s. Family master electricians, certified WBE leadership.
-              </p>
-            </div>
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-space-md lg:items-end">
-              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm w-full lg:max-w-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase">Safety Index (EMR)</span>
-                  <Icon name="verified_user" className="text-primary text-[20px]" />
-                </div>
-                <div className="font-display-lg text-display-lg text-primary mt-1">{METRICS.emr}</div>
-                <div className="font-label-sm text-label-sm text-on-surface-variant">Zero lost-time incidents in 24 consecutive months</div>
-              </div>
-              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm w-full lg:max-w-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase">Field Workforce</span>
-                  <Icon name="engineering" className="text-primary text-[20px]" />
-                </div>
-                <div className="font-display-lg text-display-lg text-on-surface mt-1">100%</div>
-                <div className="font-label-sm text-label-sm text-on-surface-variant">IBEW Local Affiliated &amp; OSHA 30 Certified</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Photo strip */}
-      <section className="w-full grid grid-cols-1 sm:grid-cols-3" aria-label="Our crews at work">
-        {[
-          ["/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.png", "Foreman reviewing blueprints on a commercial job site"],
-          ["/images/redesign/electrician-bending-conduit-with-pipe-bender-construction-site.png", "Electrician bending conduit on site"],
-          ["/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.png", "Crew installing overhead lighting from a scissor lift"],
-        ].map(([src, alt]) => (
-          <div key={src} className="relative h-56 sm:h-72 overflow-hidden">
-            <Image src={src} alt={alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover object-[center_20%]" />
-          </div>
-        ))}
-      </section>
-
       {/* Executive & ownership spotlight */}
       <section className="w-full bg-surface-bright py-space-xl">
         <div className="max-w-7xl mx-auto px-margin">
@@ -143,7 +87,7 @@ export default function AboutPage() {
                       Owner &amp; Principal Spotlight
                     </span>
                     <span className="bg-secondary-container text-on-secondary-container font-label-md text-label-md uppercase px-space-md py-space-xs rounded-full font-bold">
-                      Certified WBE Enterprise
+                      100% Woman Owned
                     </span>
                   </div>
                   <div className="relative overflow-hidden rounded-2xl bg-surface-container-high shadow-md aspect-[4/5]">
@@ -189,7 +133,7 @@ export default function AboutPage() {
                       while preserving the personal integrity and exacting code standards established over thirty years ago.
                     </p>
                     <p>
-                      Under her stewardship as a certified Women&apos;s Business Enterprise (WBE), Battaglia &amp; Sons has scaled
+                      Under her ownership, Battaglia &amp; Sons has scaled
                       its pre-construction modeling, medium-voltage distribution infrastructure, and emergency redundancy systems.
                       She has integrated modern BIM/VDC coordination and stringent zero-harm safety protocols into every job site,
                       securing tier-one partner status with prominent general contractors across the Tri-State corridor.
@@ -204,17 +148,14 @@ export default function AboutPage() {
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-space-xs">
-                          <h3 className="font-headline-sm text-headline-sm text-on-surface">{FIELD_PRINCIPAL.name}</h3>
-                          <span className="font-label-sm text-label-sm text-primary font-semibold bg-surface-container-lowest px-2 py-0.5 rounded">
-                            Master Electrician
-                          </span>
+                          <h3 className="font-headline-sm text-headline-sm text-on-surface">Field Leadership</h3>
                         </div>
                         <span className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant block mb-1">
                           {FIELD_PRINCIPAL.title}
                         </span>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
                           Directing on-site crew deployment, arc-flash engineering, medium-voltage switchgear commissioning, and
-                          field apprentice mentoring. Nick ensures zero compromise between rapid schedule delivery and absolute
+                          field apprentice mentoring. Our field leadership ensures zero compromise between rapid schedule delivery and absolute
                           National Electrical Code (NEC) compliance.
                         </p>
                       </div>
@@ -238,6 +179,62 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Hero */}
+      <section className="relative w-full bg-surface-container-low px-margin py-space-xl overflow-hidden">
+        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-secondary-container/30 blur-3xl pointer-events-none" />
+        <div className="absolute -left-20 bottom-0 w-80 h-80 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="flex items-center gap-space-sm mb-space-sm">
+            <span className="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase tracking-wider text-primary bg-surface-container-lowest px-space-md py-space-xs rounded-full shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              Family Heritage • Enterprise Scale
+            </span>
+            <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest hidden sm:inline">Tri-State Corridor</span>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-end">
+            <div className="lg:col-span-8">
+              <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight max-w-4xl">
+                Leadership &amp; Multi-Decade Craftsmanship in Commercial Electrical Infrastructure
+              </h1>
+              <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-md max-w-2xl">
+                Philadelphia-rooted since the early 1990s. Family master electricians, 100% woman-owned leadership.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-space-md lg:items-end">
+              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm w-full lg:max-w-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase">Safety Index (EMR)</span>
+                  <Icon name="verified_user" className="text-primary text-[20px]" />
+                </div>
+                <div className="font-display-lg text-display-lg text-primary mt-1">{METRICS.emr}</div>
+                <div className="font-label-sm text-label-sm text-on-surface-variant">Zero lost-time incidents in 24 consecutive months</div>
+              </div>
+              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm w-full lg:max-w-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase">Field Workforce</span>
+                  <Icon name="engineering" className="text-primary text-[20px]" />
+                </div>
+                <div className="font-display-lg text-display-lg text-on-surface mt-1">100%</div>
+                <div className="font-label-sm text-label-sm text-on-surface-variant">IBEW Local Affiliated &amp; OSHA 30 Certified</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Photo strip */}
+      <section className="w-full grid grid-cols-1 sm:grid-cols-3" aria-label="Our crews at work">
+        {[
+          ["/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.png", "Foreman reviewing blueprints on a commercial job site"],
+          ["/images/redesign/electrician-bending-conduit-with-pipe-bender-construction-site.png", "Electrician bending conduit on site"],
+          ["/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.png", "Crew installing overhead lighting from a scissor lift"],
+        ].map(([src, alt]) => (
+          <div key={src} className="relative h-56 sm:h-72 overflow-hidden">
+            <Image src={src} alt={alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover object-[center_20%]" />
+          </div>
+        ))}
       </section>
 
       {/* Timeline */}

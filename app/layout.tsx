@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Battaglia & Sons Electric",
   },
   description:
-    "Certified WBE commercial & industrial electrical contractor serving Philadelphia and the Tri-State area (PA, NJ, DE). Power distribution, switchgear & MCC, lighting, and backup power. Call 267-693-3125.",
+    "100% woman-owned commercial & industrial electrical contractor serving Philadelphia and the Tri-State area (PA, NJ, DE). Power distribution, switchgear & MCC, lighting, and backup power. Call 267-693-3125.",
 };
 
 export default function RootLayout({
