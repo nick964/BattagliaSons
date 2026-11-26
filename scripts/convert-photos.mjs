@@ -10,6 +10,12 @@
  * - sharp drops all metadata (EXIF/GPS/XMP/ICC) unless asked to keep it, so output is clean.
  * - Names come from scripts/photos.json. Photos marked "hold" go to
  *   photo-originals/_review/<folder>/ so they can't ship until reviewed.
+ * - Optional per-photo edits in photos.json (applied in this order):
+ *     "crop":       [left, top, width, height] as fractions of the rotated image
+ *     "gains":      [r, g, b] channel multipliers (fix color casts)
+ *     "contrast":   e.g. 1.08 (pivots around mid-gray)
+ *     "brightness": e.g. 1.05, "saturation": e.g. 1.1
+ *     "sharpen":    true
  *
  * Usage: npm run photos            (skips outputs that already exist)
  *        npm run photos -- --force (reconvert everything)
@@ -68,11 +74,27 @@ try {
         execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "best", srcPath, "--out", input], { stdio: "ignore" });
       }
 
-      const info = await sharp(input)
-        .rotate()
-        .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-        .webp({ quality: QUALITY })
-        .toFile(dest);
+      // Auto-rotate first so crop fractions refer to the image as it's viewed.
+      const { data, info: rot } = await sharp(input).rotate().toBuffer({ resolveWithObject: true });
+      let img = sharp(data);
+      if (entry?.crop) {
+        const [l, t, w, h] = entry.crop;
+        img = img.extract({
+          left: Math.round(l * rot.width),
+          top: Math.round(t * rot.height),
+          width: Math.round(w * rot.width),
+          height: Math.round(h * rot.height),
+        });
+      }
+      if (entry?.gains) img = img.linear(entry.gains, [0, 0, 0]);
+      if (entry?.contrast) img = img.linear(entry.contrast, -(128 * entry.contrast) + 128);
+      if (entry?.brightness || entry?.saturation) {
+        img = img.modulate({ brightness: entry.brightness ?? 1, saturation: entry.saturation ?? 1 });
+      }
+      img = img.resize({ width: MAX_WIDTH, withoutEnlargement: true });
+      if (entry?.sharpen) img = img.sharpen();
+
+      const info = await img.webp({ quality: QUALITY }).toFile(dest);
 
       const before = statSync(srcPath).size;
       totalIn += before;

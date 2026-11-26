@@ -8,7 +8,7 @@ import { EMAIL_ESTIMATING, METRICS, PHONE_DISPLAY, PHONE_HREF, mailto } from "..
 export const metadata: Metadata = {
   title: "Projects & Portfolio",
   description:
-    "Commercial, industrial, healthcare and mixed-use electrical case studies across PA, NJ and DE — switchgear, transformers, lighting controls and life-safety systems.",
+    "Recent and current electrical projects in Philadelphia: office installations, exterior power and lighting, HVAC power and controls, and low-voltage systems at Children's Hospital of Philadelphia.",
 };
 
 const METRIC_RIBBON = [
@@ -58,11 +58,11 @@ export default function ProjectsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-end">
             <div className="lg:col-span-8">
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-extrabold max-w-3xl">
-                Proven Execution Across Commercial, Industrial, and Institutional Facilities.
+                From Office Installations to Active Hospital Floors.
               </h1>
               <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-md max-w-2xl">
-                From high-amperage switchgear distribution and factory automation to bespoke architectural luminaires and
-                emergency life-safety arrays, examine how our master electricians deliver faultless spec compliance.
+                From power and lighting for a working office to cable tray and nurse call systems in a new hospital tower,
+                here&apos;s a look at our recent and current work.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end pb-1">

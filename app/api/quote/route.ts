@@ -24,7 +24,7 @@ const FIELD_LABELS: Record<string, string> = {
   contact: "Phone or Email",
   scope: "Project Scope",
   location: "Project Location",
-  load: "Scope / Estimated Load",
+  load: "Project Scope",
   bid_due: "Bid Due Date",
   message: "Project Details",
 };

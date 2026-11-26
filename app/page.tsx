@@ -7,8 +7,9 @@ import { PROJECTS } from "./lib/projects";
 
 const HERO_IMAGE = "/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.png";
 
-// Featured project first, then the rest in their /projects order.
-const RECENT_WORK = [...PROJECTS.filter((p) => p.featured), ...PROJECTS.filter((p) => !p.featured)].slice(0, 4);
+// The in-progress featured project gets its own "Now On Site" section; Recent Work shows the rest.
+const CURRENT_PROJECT = PROJECTS.find((p) => p.featured && p.status);
+const RECENT_WORK = PROJECTS.filter((p) => p !== CURRENT_PROJECT).slice(0, 3);
 
 const STATS = [
   { value: "25+", label: "Years Regional Legacy", accent: true },
@@ -55,19 +56,19 @@ const WHY = [
     body: "Licensed master electricians and OSHA-trained crews. NEC, NFPA 70E, and local code, every job.",
   },
   {
-    icon: "precision_manufacturing",
-    title: "Industrial-Grade Spec",
-    body: "Heavy-gauge conduit, copper, and Tier-1 gear.",
+    icon: "task_alt",
+    title: "Clean, Code-Compliant Work",
+    body: "Neat installations built to pass inspection and hold up, indoors and out.",
   },
   {
     icon: "event_available",
-    title: "Schedule Discipline",
-    body: "Firm schedules from bid through closeout.",
+    title: "On Schedule",
+    body: "We finish on time, so your team can move in and get to work.",
   },
   {
-    icon: "verified",
-    title: "Trained & OSHA-Compliant",
-    body: "Crews trained for complex switchgear work.",
+    icon: "domain",
+    title: "Minimal Disruption",
+    body: "Experienced working in occupied offices and active healthcare facilities.",
   },
 ];
 
@@ -108,14 +109,14 @@ export default function Home() {
           <div className="inline-flex items-center gap-space-sm bg-white/10 border border-white/20 backdrop-blur-sm px-space-md py-space-xs rounded-full mb-space-lg w-fit max-w-full">
             <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-label-md text-label-md text-emerald-50 uppercase tracking-wider">
-              Commercial &amp; Industrial Electrical • PA • NJ • DE
+              Commercial Electrical Contractor • PA • NJ • DE
             </span>
           </div>
           <h1 className="font-display-lg text-display-lg lg:text-[64px] text-white uppercase tracking-tight max-w-3xl lg:leading-[1.05] mb-space-lg">
             Powering <span className="text-emerald-400">Tri-State</span>{" "}Industry
           </h1>
           <p className="font-body-lg text-body-lg text-slate-200 max-w-xl mb-space-xl">
-            Power distribution, switchgear, lighting, and backup power for contractors, facility managers, and developers.
+            Office installations, lighting, power distribution, and low-voltage systems, from a single office to an active hospital tower.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md mb-space-xl">
             <a
@@ -129,7 +130,7 @@ export default function Home() {
               className="bg-white/10 hover:bg-white/20 text-white border border-white/40 backdrop-blur-sm font-label-md text-label-md uppercase px-space-xl py-space-md rounded-lg text-center transition-colors flex items-center justify-center gap-space-xs"
               href="#services-matrix"
             >
-              <span>Our Capabilities</span>
+              <span>Our Services</span>
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-sm font-label-md text-label-md text-slate-200">
@@ -167,7 +168,7 @@ export default function Home() {
               </div>
               <div className="relative z-10 pt-space-lg">
                 <p className="font-body-sm text-body-sm text-slate-600 mb-space-md">
-                  Reliable electrical sub for GCs and developers.
+                  Reliable electrical sub for GCs, developers, and property managers.
                 </p>
                 <a className={btnPrimary} href={mailto(EMAIL_ESTIMATING, "Contractor Referral / Bid Invitation")}>
                   Partner With Us
@@ -178,7 +179,7 @@ export default function Home() {
             <div className="relative bg-emerald-600 p-space-xl flex flex-col justify-between overflow-hidden group min-h-[300px]">
               <div className="relative z-10">
                 <span className="font-label-sm text-label-sm uppercase text-emerald-100 font-semibold tracking-widest block mb-space-xs">
-                  Engineering &amp; Facility Diagnostics
+                  Offices, Facilities &amp; Job Sites
                 </span>
                 <h3 className="font-headline-md text-headline-md text-white tracking-tight uppercase leading-snug">
                   Set An Onsite
@@ -204,7 +205,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/60" />
               <div className="relative z-10">
                 <span className="font-label-sm text-label-sm uppercase text-emerald-700 font-semibold tracking-widest block mb-space-xs">
-                  Fast-Track Estimation Desk
+                  Projects Big &amp; Small
                 </span>
                 <h3 className="font-headline-md text-headline-md text-slate-900 tracking-tight uppercase leading-snug">
                   Submit RFP &amp;
@@ -214,7 +215,7 @@ export default function Home() {
               </div>
               <div className="relative z-10 pt-space-lg">
                 <p className="font-body-sm text-body-sm text-slate-600 mb-space-md">
-                  Upload drawings for a fast takeoff.
+                  Send drawings, or just tell us about the job.
                 </p>
                 <a className={btnPrimary} href="#rfq-section">
                   Request A Quote
@@ -241,6 +242,63 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CURRENT PROJECT */}
+      {CURRENT_PROJECT && (
+        <section className="w-full bg-slate-900 py-space-3xl" aria-labelledby="current-project-title">
+          <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+              <div className="lg:col-span-7 grid grid-cols-3 gap-space-sm">
+                <div className="col-span-3 relative h-72 sm:h-96 rounded-xl overflow-hidden bg-slate-800">
+                  <Image
+                    src={CURRENT_PROJECT.cover.src}
+                    alt={CURRENT_PROJECT.cover.alt}
+                    fill
+                    sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
+                    className={`object-cover ${CURRENT_PROJECT.cover.position ?? ""}`}
+                  />
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-emerald-600 text-white font-label-sm text-label-sm uppercase tracking-wider font-semibold px-space-sm py-space-xs rounded">
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    {CURRENT_PROJECT.status}
+                  </span>
+                </div>
+                {CURRENT_PROJECT.gallery?.slice(0, 3).map((img) => (
+                  <div key={img.src} className="relative h-28 sm:h-40 rounded-lg overflow-hidden bg-slate-800">
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 230px, 33vw" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase text-emerald-400 tracking-widest mb-space-xs">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Now On Site
+                </span>
+                <h2 id="current-project-title" className="font-headline-lg text-headline-lg text-white uppercase tracking-tight">
+                  {CURRENT_PROJECT.title}
+                </h2>
+                <p className="font-label-md text-label-md uppercase tracking-wider text-emerald-300 font-semibold mt-space-xs">
+                  {CURRENT_PROJECT.client}
+                  {CURRENT_PROJECT.location && <span className="text-slate-400"> • {CURRENT_PROJECT.location}</span>}
+                </p>
+                <p className="font-body-md text-body-md text-slate-300 leading-relaxed mt-space-md">{CURRENT_PROJECT.body}</p>
+                <ul className="flex flex-wrap gap-space-xs mt-space-lg" aria-label="Scope">
+                  {CURRENT_PROJECT.specs.map((s) => (
+                    <li key={s.label} className="bg-white/10 border border-white/15 text-white font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-space-xs rounded">
+                      {s.value}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-space-xs mt-space-xl bg-emerald-600 hover:bg-emerald-700 text-white font-label-md text-label-md uppercase px-space-lg py-space-sm rounded-lg transition-colors"
+                >
+                  See the Project <Icon name="arrow_forward" className="text-[18px]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* RECENT WORK */}
       <section className="w-full bg-white pt-space-3xl">
         <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
@@ -248,19 +306,20 @@ export default function Home() {
             <div>
               <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">Recent Work</span>
               <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight">On the Job Across the Tri-State</h2>
+              <p className="font-body-md text-body-md text-slate-600 mt-space-xs">Office installations, outdoor power and lighting, and healthcare work.</p>
             </div>
             <Link href="/projects" className="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase text-emerald-700 hover:text-emerald-800 shrink-0">
               View All Projects <Icon name="arrow_forward" className="text-[18px]" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md">
             {RECENT_WORK.map((w) => (
               <Link key={w.slug} href="/projects" className="group relative h-96 rounded-xl overflow-hidden bg-slate-900">
                 <Image
                   src={w.cover.src}
                   alt={w.cover.alt}
                   fill
-                  sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className={`object-cover ${w.cover.position ?? ""} transition-transform duration-500 group-hover:scale-105`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent" />
@@ -333,19 +392,19 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
             <div className="lg:col-span-5">
               <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">
-                Engineering Rigor • Master Electricians
+                Licensed • Insured • Master Electricians
               </span>
-              <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight mb-space-md">Why Enterprise Leaders Partner With Us</h2>
+              <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight mb-space-md">Why Clients Partner With Us</h2>
               <p className="font-body-md text-body-md text-slate-600 mb-space-lg leading-relaxed">
                 100% woman-owned leadership, with licensed master electricians in the field.
               </p>
               <div className="relative h-72 lg:h-80 rounded-xl overflow-hidden shadow-sm mb-space-lg">
                 <Image
-                  src="/images/redesign/female-electrician-testing-high-voltage-switchgear-multimeter.png"
-                  alt="Electrician testing high-voltage switchgear with a multimeter"
+                  src="/images/projects/union_roofing_office/union-roofing-conference-room-ceiling-pendant-01.webp"
+                  alt="Recessed square downlights and a linear pendant beneath a wood-slat ceiling panel at Union Roofing"
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_40%]"
                 />
               </div>
               <div className="flex flex-wrap gap-space-xs font-label-sm text-label-sm text-slate-700 font-semibold">
@@ -422,10 +481,10 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">Commercial Estimating Desk</span>
+                <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">Estimates &amp; Quotes</span>
                 <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight mb-space-md">Submit an RFP • Request A Quote</h2>
                 <p className="font-body-md text-body-md text-slate-600 mb-space-xl leading-relaxed">
-                  Send drawings, specs, or a scope. We&apos;ll get back to you fast.
+                  Whether it&apos;s new lighting for your office or a full bid package, send drawings, specs, or a quick description of the job. We&apos;ll get back to you fast.
                 </p>
                 <div className="space-y-space-md mb-space-xl">
                   <div className="flex items-start gap-space-md p-space-md bg-white border border-slate-200 rounded-xl shadow-sm">

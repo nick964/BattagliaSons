@@ -9,12 +9,13 @@ const input =
 const label = "font-label-sm text-label-sm uppercase text-slate-700 font-semibold";
 
 export const SCOPE_OPTIONS = [
-  "Commercial Power Distribution & Service Upgrade",
-  "Switchgear / MCC Retrofit & Load Balancing",
-  "Architectural / Industrial Lighting & Controls",
-  "Backup Generators, ATS & UPS",
-  "Infrared Inspection & Safety Compliance Audit",
+  "Office / Commercial Electrical Installation",
+  "Lighting (Interior & Exterior)",
+  "Power Distribution & Panel Work",
+  "HVAC Equipment Power & Controls",
+  "Cable Tray & Low-Voltage (Security, Access Control, Nurse Call)",
   "General RFP / Subcontractor Solicitation",
+  "Other",
 ];
 
 const MAX_MB = 4;

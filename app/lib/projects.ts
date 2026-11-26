@@ -35,7 +35,7 @@ export type Project = {
   /** One-line version for the homepage preview. Paraphrased from `body`, no new facts. */
   summary: string;
   cover: ProjectImage;
-  /** Extra photos for the /projects gallery (featured project only). */
+  /** Extra photos for the /projects gallery. */
   gallery?: ProjectImage[];
   specs: { label: string; value: string; accent?: boolean }[];
   footerIcon: string;
@@ -43,6 +43,7 @@ export type Project = {
 };
 
 const TOWER = "/images/projects/new_patient_tower";
+const UNION = "/images/projects/union_roofing_office";
 
 export const PROJECTS: Project[] = [
   {
@@ -100,6 +101,16 @@ export const PROJECTS: Project[] = [
       alt: "Conduit run down a white wall to a wall-mounted device in a lab space at CHOP's Morgan Center",
       position: "object-[50%_72%]",
     },
+    gallery: [
+      {
+        src: "/images/projects/morgan_center/morgan-center-lab-conduit-02.webp",
+        alt: "Conduit dropping from the ceiling to a wall-mounted sensor beside lab shelving at CHOP's Morgan Center",
+      },
+      {
+        src: "/images/projects/morgan_center/morgan-center-gas-monitor-03.webp",
+        alt: "Conduit and flexible cable feeding a wall-mounted gas monitor and junction box at CHOP's Morgan Center",
+      },
+    ],
     specs: [
       { label: "System", value: "VRF HVAC" },
       { label: "Scope", value: "Power & Controls Wiring" },
@@ -120,6 +131,12 @@ export const PROJECTS: Project[] = [
       src: "/images/projects/delawareriver/delaware-river-waterfront-conference-room-01.webp",
       alt: "Conference room with recessed ceiling lighting at the Delaware River Waterfront Corporation offices",
     },
+    gallery: [
+      {
+        src: "/images/projects/delawareriver/delaware-river-waterfront-conference-room-02.webp",
+        alt: "Flat-panel ceiling lights and a wall-mounted display in a conference room at the Delaware River Waterfront Corporation offices",
+      },
+    ],
     specs: [
       { label: "Scope", value: "Exterior Power & Lighting" },
       { label: "Equipment", value: "Weather-Rated" },
@@ -133,15 +150,63 @@ export const PROJECTS: Project[] = [
     client: "Union Roofing",
     category: "commercial",
     sector: "Commercial",
-    // TODO: add Union Roofing's location (e.g. "City, ST") — not supplied yet.
-    location: undefined,
+    location: "Philadelphia, PA",
     body: "Battaglia & Sons delivered a complete electrical installation for Union Roofing's office, covering power distribution, lighting, and the circuits needed to support a modern working office. We delivered a clean, code-compliant installation on schedule, so their team could move in and get to work.",
     summary: "A complete office electrical installation, from power distribution to lighting, delivered on schedule.",
-    // TODO: replace with a real Union Roofing project photo (add it to photo-originals/ and run `npm run photos`).
     cover: {
-      src: "/images/redesign/electrician-on-ladder-installing-pendant-light-fixture.jpg",
-      alt: "Electrician on a ladder installing a pendant light fixture (representative photo)",
+      src: `${UNION}/union-roofing-neon-sign-01.webp`,
+      alt: "Illuminated Union Roofing neon sign on the wall at the end of a corridor in their Philadelphia office",
     },
+    gallery: [
+      {
+        src: `${UNION}/union-roofing-linear-pendant-wood-slat-ceiling-01.webp`,
+        alt: "Linear LED pendant hung beneath a wood-slat ceiling in a Union Roofing conference room",
+      },
+      {
+        src: `${UNION}/union-roofing-wood-slat-ceiling-linear-lights-01.webp`,
+        alt: "Linear LED fixtures running along a wood-slat ceiling down the Union Roofing office corridor",
+      },
+      {
+        src: `${UNION}/union-roofing-conference-room-ceiling-pendant-01.webp`,
+        alt: "Recessed square downlights and a linear pendant beneath a wood-slat ceiling panel at Union Roofing",
+      },
+      {
+        src: `${UNION}/union-roofing-corridor-linear-lights-01.webp`,
+        alt: "Linear LED lights set into the wood-slat corridor ceiling leading to the Union Roofing reception area",
+      },
+      {
+        src: `${UNION}/union-roofing-downlights-exit-sign-02.webp`,
+        alt: "Recessed square downlights and an exit sign above linear lights on a wood-slat soffit at Union Roofing",
+      },
+      {
+        src: `${UNION}/union-roofing-downlights-exit-sign-01.webp`,
+        alt: "Grid of recessed square downlights with an illuminated exit sign at Union Roofing",
+      },
+      {
+        src: `${UNION}/union-roofing-recessed-square-downlights-01.webp`,
+        alt: "Rows of recessed square LED downlights across a high white ceiling at Union Roofing",
+      },
+      {
+        src: `${UNION}/union-roofing-recessed-square-downlights-02.webp`,
+        alt: "Recessed square LED downlights laid out across an acoustic tile ceiling at Union Roofing",
+      },
+      {
+        src: `${UNION}/union-roofing-wood-slat-stairwell-ceiling-01.webp`,
+        alt: "Linear lights set into the wood-slat ceiling above the Union Roofing stairwell",
+      },
+      {
+        src: `${UNION}/union-roofing-troffer-ceiling-01.webp`,
+        alt: "LED flat-panel troffers lighting a drop ceiling in a Union Roofing office",
+      },
+      {
+        src: `${UNION}/union-roofing-bathroom-recessed-lights-01.webp`,
+        alt: "Round recessed LED lights over a tiled shower in the Union Roofing office bathroom",
+      },
+      {
+        src: `${UNION}/union-roofing-warehouse-high-bay-lights-01.webp`,
+        alt: "LED high-bay fixtures mounted to the steel roof structure of the Union Roofing warehouse",
+      },
+    ],
     specs: [
       { label: "Scope", value: "Power & Lighting" },
       { label: "Delivery", value: "On Schedule" },

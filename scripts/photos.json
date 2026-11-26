@@ -4,28 +4,201 @@
     "delawareriver": {
       "slug": "delaware-river-waterfront",
       "photos": {
-        "IMG_0135.heic": { "name": "delaware-river-waterfront-conference-room-01" },
-        "IMG_0130.heic": { "name": "delaware-river-waterfront-conference-room-02", "hold": true, "reason": "laptops, papers and a coffee cup on the table" }
+        "IMG_0135.heic": {
+          "name": "delaware-river-waterfront-conference-room-01"
+        },
+        "IMG_0130.heic": {
+          "name": "delaware-river-waterfront-conference-room-02",
+          "crop": [
+            0.49,
+            0.1,
+            0.51,
+            0.78
+          ],
+          "contrast": 1.04
+        }
       }
     },
     "morgan_center": {
       "slug": "morgan-center",
       "photos": {
-        "IMG_5282.heic": { "name": "morgan-center-lab-conduit-01" },
-        "IMG_5278.heic": { "name": "morgan-center-lab-conduit-02" },
-        "IMG_5281.heic": { "name": "morgan-center-gas-monitor-03", "hold": true, "reason": "emergency procedures poster with phone numbers; active lab interior" }
+        "IMG_5282.heic": {
+          "name": "morgan-center-lab-conduit-01"
+        },
+        "IMG_5278.heic": {
+          "name": "morgan-center-lab-conduit-02",
+          "crop": [
+            0,
+            0,
+            1,
+            0.91
+          ]
+        },
+        "IMG_5281.heic": {
+          "name": "morgan-center-gas-monitor-03",
+          "crop": [
+            0.27,
+            0.42,
+            0.44,
+            0.58
+          ],
+          "contrast": 1.04
+        }
       }
     },
     "new_patient_tower": {
       "slug": "new-patient-tower",
       "photos": {
-        "BC4918B5-B443-4C41-B446-10AF0B2D02D2.heic": { "name": "new-patient-tower-conduit-corridor-01" },
-        "3BB60E61-2838-4DED-97BC-82997244A2E2.heic": { "name": "new-patient-tower-conduit-corridor-02", "hold": true, "reason": "partial worker in hi-vis at left edge" },
-        "cabletray.HEIC": { "name": "new-patient-tower-cable-tray-01" },
-        "cabletray2.HEIC": { "name": "new-patient-tower-cable-tray-02" },
-        "cabletray3.HEIC": { "name": "new-patient-tower-cable-tray-03" },
-        "IMG_0141.jpeg": { "name": "new-patient-tower-conduit-bends-01" },
-        "IMG_0184.JPG": { "name": "new-patient-tower-access-control-enclosures-01", "hold": true, "reason": "close-up of access-control power enclosures at an active hospital" }
+        "BC4918B5-B443-4C41-B446-10AF0B2D02D2.heic": {
+          "name": "new-patient-tower-conduit-corridor-01"
+        },
+        "3BB60E61-2838-4DED-97BC-82997244A2E2.heic": {
+          "name": "new-patient-tower-conduit-corridor-02",
+          "hold": true,
+          "reason": "partial worker in hi-vis at left edge"
+        },
+        "cabletray.HEIC": {
+          "name": "new-patient-tower-cable-tray-01"
+        },
+        "cabletray2.HEIC": {
+          "name": "new-patient-tower-cable-tray-02"
+        },
+        "cabletray3.HEIC": {
+          "name": "new-patient-tower-cable-tray-03"
+        },
+        "IMG_0141.jpeg": {
+          "name": "new-patient-tower-conduit-bends-01"
+        },
+        "IMG_0184.JPG": {
+          "name": "new-patient-tower-access-control-enclosures-01",
+          "hold": true,
+          "reason": "close-up of access-control power enclosures at an active hospital"
+        }
+      }
+    },
+    "union_roofing_office": {
+      "slug": "union-roofing-office",
+      "photos": {
+        "IMG_2486.heic": {
+          "name": "union-roofing-neon-sign-01",
+          "crop": [
+            0.22,
+            0.332,
+            0.56,
+            0.467
+          ],
+          "contrast": 1.06,
+          "saturation": 1.12,
+          "sharpen": true
+        },
+        "IMG_2478.heic": {
+          "name": "union-roofing-wood-slat-ceiling-linear-lights-01",
+          "crop": [
+            0,
+            0,
+            0.84,
+            1
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2479.heic": {
+          "name": "union-roofing-conference-room-ceiling-pendant-01",
+          "crop": [
+            0,
+            0.04,
+            1,
+            0.96
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2480.heic": {
+          "name": "union-roofing-linear-pendant-wood-slat-ceiling-01",
+          "crop": [
+            0,
+            0,
+            1,
+            0.88
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2481.heic": {
+          "name": "union-roofing-corridor-linear-lights-01",
+          "crop": [
+            0,
+            0,
+            1,
+            0.85
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2482.heic": {
+          "name": "union-roofing-recessed-square-downlights-01",
+          "crop": [
+            0,
+            0.06,
+            1,
+            0.84
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2483.heic": {
+          "name": "union-roofing-recessed-square-downlights-02",
+          "contrast": 1.05
+        },
+        "IMG_2484.heic": {
+          "name": "union-roofing-downlights-exit-sign-01",
+          "crop": [
+            0,
+            0,
+            1,
+            0.88
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2485.heic": {
+          "name": "union-roofing-downlights-exit-sign-02",
+          "crop": [
+            0,
+            0,
+            1,
+            0.91
+          ],
+          "contrast": 1.05
+        },
+        "IMG_2477.heic": {
+          "name": "union-roofing-troffer-ceiling-01",
+          "crop": [
+            0,
+            0,
+            1,
+            0.8
+          ],
+          "brightness": 1.06,
+          "contrast": 1.05
+        },
+        "IMG_2487.heic": {
+          "name": "union-roofing-bathroom-recessed-lights-01",
+          "contrast": 1.04
+        },
+        "IMG_2488.heic": {
+          "name": "union-roofing-wood-slat-stairwell-ceiling-01",
+          "gains": [
+            0.85,
+            1.5,
+            1.7
+          ],
+          "saturation": 0.85
+        },
+        "IMG_2489.heic": {
+          "name": "union-roofing-warehouse-high-bay-lights-01",
+          "crop": [
+            0,
+            0,
+            1,
+            0.94
+          ],
+          "contrast": 1.06
+        }
       }
     }
   }

@@ -37,7 +37,7 @@ export const NAV_LINKS = [
 export const OWNER = {
   name: "Marissa Battaglia",
   title: "Owner",
-  photo: "/images/redesign/owner-placeholder.jpg", // placeholder until the final portrait is supplied
+  photo: "/images/team/marissa-battaglia.webp",
 } as const;
 
 export const FIELD_PRINCIPAL = {
