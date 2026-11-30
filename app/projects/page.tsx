@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "../components/Icon";
 import ProjectGallery from "./ProjectGallery";
-import { EMAIL_ESTIMATING, METRICS, PHONE_DISPLAY, PHONE_HREF, mailto } from "../lib/site";
+import { EMAIL_ESTIMATING, PHONE_DISPLAY, PHONE_HREF, mailto } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Projects & Portfolio",
@@ -20,27 +20,29 @@ const METRIC_RIBBON = [
 
 const STANDARDS = [
   {
-    icon: "verified_user",
-    title: "OSHA 30 Jobsite Supervisors",
-    body: "Every Battaglia field project manager carries mandatory 30-hour OSHA credentials and arc-flash training.",
+    icon: "handshake",
+    title: "Hands-On From Start to Finish",
+    body: "You work with the same small team from the first walkthrough to the final inspection.",
   },
   {
-    icon: "account_tree",
-    title: "Integrated BIM & CAD Coordination",
-    body: "Precision 3D clash-detection before conduit runs or cable trays are anchored in the field.",
+    icon: "groups",
+    title: "Coordinated With Every Trade",
+    body: "We work closely with your general contractor and the other trades to keep the job moving and the work where it belongs.",
   },
   {
-    icon: "assignment_turned_in",
-    title: "Thermal Imaging & Arc Flash Audits",
-    body: "Documented NFPA 70E compliance studies with full electrical single-line diagram generation.",
+    icon: "health_and_safety",
+    title: "Safety on Every Job",
+    body: "We plan ahead, make sure circuits are de-energized before we work on them, and keep a clean, organized site.",
   },
 ];
 
-const DELIVERABLES = [
-  ["480V / 208V Distribution Panels", "On-Spec Fast Track", "Master Electrician Stamp"],
-  ["Life Safety & Emergency Backups", "NFPA Tested", "Tri-State Code Compliant"],
-  ["Architectural & Commercial LED", "Precision Fitment", "ASHRAE 90.1 / IECC"],
-  ["Heavy Machinery Switchgear / Motors", "Phase-Balanced", "IEEE Standard 142"],
+const WORK_TYPES = [
+  ["Power distribution & panels", "Union Roofing office build-out"],
+  ["Commercial & architectural LED lighting", "Union Roofing office & warehouse"],
+  ["Exterior power & lighting", "Delaware River Waterfront Corporation"],
+  ["Cable tray & conduit", "Children's Hospital of Philadelphia New Patient Tower"],
+  ["Low-voltage: security, access control & nurse call", "Children's Hospital of Philadelphia New Patient Tower"],
+  ["HVAC power & controls wiring", "Morgan Center VRF installation"],
 ];
 
 export default function ProjectsPage() {
@@ -100,18 +102,19 @@ export default function ProjectsPage() {
 
       <ProjectGallery />
 
-      {/* Engineering standard + deliverables */}
+      {/* How we work + types of work */}
       <section className="w-full bg-surface-container-low py-space-xl">
         <div className="max-w-7xl mx-auto px-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             <div className="lg:col-span-5">
-              <span className="font-label-md text-label-md uppercase text-primary font-bold tracking-wider mb-space-xs block">Engineering Standard</span>
+              <span className="font-label-md text-label-md uppercase text-primary font-bold tracking-wider mb-space-xs block">How We Work</span>
               <h2 className="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight mb-space-md">
-                Built to Rigorous National &amp; Regional Electrical Codes
+                Done Right and Built to Code
               </h2>
               <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">
-                Our estimating and engineering divisions operate in direct concert with municipal inspectors and utility
-                coordinators (PECO, PSE&amp;G, Delmarva Power) to guarantee seamless energization schedules.
+                We&apos;re a family-owned commercial electrical contractor, so the people who bid your job are the same
+                people who stand behind it. Every installation is built to the National Electrical Code and local
+                requirements, and we work with inspectors to keep your schedule on track.
               </p>
               <div className="space-y-space-md">
                 {STANDARDS.map((s) => (
@@ -129,33 +132,30 @@ export default function ProjectsPage() {
             </div>
             <div className="lg:col-span-7 bg-surface-container-lowest border border-surface-container-high p-space-lg rounded-xl shadow-sm">
               <div className="flex items-center justify-between mb-space-md pb-space-sm">
-                <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">Standard Project Deliverables</h3>
-                <span className="font-label-sm text-label-sm bg-surface-container px-space-sm py-space-xs rounded text-on-surface-variant font-medium">Bidding Specs</span>
+                <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">The Kind of Work We Do</h3>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left font-body-sm text-body-sm">
+                <table className="w-full min-w-[480px] text-left font-body-sm text-body-sm">
                   <thead className="bg-surface-container-low text-on-surface font-label-md text-label-md uppercase tracking-wider">
                     <tr>
-                      <th scope="col" className="py-space-sm px-space-md">Scope Item</th>
-                      <th scope="col" className="py-space-sm px-space-md">Turnaround</th>
-                      <th scope="col" className="py-space-sm px-space-md">Certification Level</th>
+                      <th scope="col" className="py-space-sm px-space-md">Type of Work</th>
+                      <th scope="col" className="py-space-sm px-space-md">Recent Example</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-container text-on-surface-variant">
-                    {DELIVERABLES.map(([item, turn, cert]) => (
-                      <tr key={item} className="even:bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
-                        <th scope="row" className="py-space-md px-space-md font-medium text-on-surface">{item}</th>
-                        <td className="py-space-md px-space-md">{turn}</td>
-                        <td className="py-space-md px-space-md text-primary font-semibold">{cert}</td>
+                    {WORK_TYPES.map(([work, example]) => (
+                      <tr key={work} className="even:bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+                        <th scope="row" className="py-space-md px-space-md font-medium text-on-surface">{work}</th>
+                        <td className="py-space-md px-space-md">{example}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <div className="mt-space-md bg-surface-container-low p-space-sm rounded-lg flex flex-wrap items-center justify-between gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
-                <span>{METRICS.bonding} bonding &amp; liability insurance coverage.</span>
-                <a href={mailto(EMAIL_ESTIMATING, "Bonding / COI Request")} className="text-primary font-bold hover:underline">
-                  Inquire with Estimating
+                <span>Not sure if your project is a fit? Just ask.</span>
+                <a href={mailto(EMAIL_ESTIMATING, "Project Question")} className="text-primary font-bold hover:underline">
+                  Get in Touch
                 </a>
               </div>
             </div>

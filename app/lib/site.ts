@@ -16,18 +16,14 @@ export const mailto = (address: string, subject?: string) =>
 
 export const QUOTE_HREF = "/#rfq-section";
 
-export const LICENSES = [
-  { state: "Pennsylvania", abbr: "PA", number: "PA Lic #849120" },
-  { state: "New Jersey", abbr: "NJ", number: "NJ Lic #13VH049182" },
-  { state: "Delaware", abbr: "DE", number: "DE Lic #T1-0008432" },
-] as const;
+export const SERVICE_STATES = ["Pennsylvania", "New Jersey", "Delaware"] as const;
 
 // The services page is hidden for now (moved to app/_services, which Next.js doesn't route; /services redirects home).
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About & Legacy" },
   { href: "/projects", label: "Projects / Portfolio" },
-  { href: "/safety", label: "Safety & Accreditations" },
+  { href: "/safety", label: "Safety" },
 ] as const;
 
 /*

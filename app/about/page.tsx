@@ -233,7 +233,10 @@ export default function AboutPage() {
                 </div>
                 <div className="p-space-md flex-1 flex flex-col">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">{p.sector}</span>
-                  <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 leading-snug">{p.client}</h3>
+                  <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 leading-snug">{p.title}</h3>
+                  {!p.title.startsWith(p.client) && (
+                    <p className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">{p.client}</p>
+                  )}
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">{p.summary}</p>
                 </div>
               </li>

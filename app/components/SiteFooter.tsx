@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Icon from "./Icon";
 import FooterNav from "./FooterNav";
-import { EMAIL_ESTIMATING, LICENSES, PHONE_DISPLAY, PHONE_HREF, mailto } from "../lib/site";
+import { EMAIL_ESTIMATING, SERVICE_STATES, PHONE_DISPLAY, PHONE_HREF, mailto } from "../lib/site";
 
 export default function SiteFooter() {
   return (
@@ -14,12 +14,12 @@ export default function SiteFooter() {
               <span className="font-headline-sm text-headline-sm text-slate-900 tracking-tight font-bold">Battaglia &amp; Sons</span>
             </div>
             <p className="font-body-sm text-body-sm text-slate-600 mb-space-lg max-w-sm">
-              Heavy commercial, institutional, and utility-scale electrical infrastructure contractor. Operating with rigorous
-              safety compliance and multi-decade engineered reliability across the Tri-State corridor.
+              A family-run commercial electrical contractor serving Philadelphia and the Tri-State area, from hospital
+              projects to office fit-outs.
             </p>
             <div className="inline-flex items-center gap-space-sm font-label-sm text-label-sm text-emerald-900 bg-emerald-50 border border-emerald-200 rounded px-space-md py-space-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              <span>100% WOMAN OWNED • LICENSED &amp; INSURED MASTER ELECTRICIAN</span>
+              <span>100% WOMAN OWNED</span>
             </div>
           </div>
 
@@ -27,10 +27,10 @@ export default function SiteFooter() {
             <h4 className="font-label-md text-label-md uppercase text-slate-900 mb-space-md tracking-wider">Regional Operations</h4>
             <div className="space-y-space-sm font-body-sm text-body-sm text-slate-600">
               <p className="text-slate-900 font-bold">Tri-State Service Coverage:</p>
-              {LICENSES.map((l) => (
-                <p key={l.abbr} className="flex items-center gap-space-xs">
+              {SERVICE_STATES.map((state) => (
+                <p key={state} className="flex items-center gap-space-xs">
                   <Icon name="check_box" className="text-[16px] text-emerald-600" />
-                  {`${l.state} (${l.number})`}
+                  {state}
                 </p>
               ))}
             </div>
@@ -64,11 +64,6 @@ export default function SiteFooter() {
 
         <div className="mt-space-2xl pt-space-lg border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-space-md text-slate-500 font-label-sm text-label-sm">
           <p>© {new Date().getFullYear()} Battaglia &amp; Sons Electrical Contracting Inc. All Rights Reserved.</p>
-          <div className="flex flex-wrap justify-center items-center gap-space-lg font-semibold text-slate-600">
-            <span>OSHA 30 CERTIFIED</span>
-            <span>NECA MEMBER</span>
-            <span>IBEW AFFILIATED</span>
-          </div>
         </div>
       </div>
     </footer>
