@@ -1,133 +1,78 @@
-"use client";
-
 import Image from "next/image";
-import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
+import Icon from "./components/Icon";
+import RfqForm from "./components/forms/RfqForm";
+import { EMAIL_PRIMARY, EMAIL_ESTIMATING, PHONE_DISPLAY, PHONE_HREF, QUOTE_HREF, mailto } from "./lib/site";
+import { PROJECTS } from "./lib/projects";
 
-function CountUpStat({
-  target,
-  suffix,
-  label,
-}: {
-  target: number;
-  suffix: string;
-  label: string;
-}) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
+const HERO_IMAGE = "/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.webp";
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+// The in-progress featured project gets its own "Now On Site" section; Recent Work shows the rest.
+const CURRENT_PROJECT = PROJECTS.find((p) => p.featured && p.status);
+const RECENT_WORK = PROJECTS.filter((p) => p !== CURRENT_PROJECT).slice(0, 3);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const duration = 1800;
-          const start = performance.now();
-
-          function tick(now: number) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // ease out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * target));
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target]);
-
-  const display =
-    target >= 1000 ? count.toLocaleString() : count.toString();
-
-  return (
-    <div ref={ref} className="text-center">
-      <p className="text-3xl font-black text-[#54b435]">
-        {display}{suffix}
-      </p>
-      <p className="mt-1 text-sm font-bold text-gray-600">{label}</p>
-    </div>
-  );
-}
-
-const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+const STATS = [
+  { value: "25+", label: "Years Regional Legacy", accent: true },
+  { value: "500+", label: "Commercial Deliveries", accent: false },
+  { value: "100%", label: "Safety & Code Compliance", accent: true },
+  { value: "3", label: "States Licensed", accent: false },
 ];
 
-const SERVICES = [
+// Trimmed to work backed by real projects (see app/lib/projects.ts).
+const CAPABILITIES = [
   {
-    title: "Electrical Repair",
-    description:
-      "Swift and reliable electrical repair services to address issues efficiently, restoring safety and functionality to your home or business.",
-    image: "/images/services-1.jpg",
+    img: "/images/redesign/electrician-bending-conduit-with-pipe-bender-construction-site.webp",
+    alt: "Electrician bending conduit on a commercial construction site",
+    badge: "Commercial • Healthcare",
+    kicker: "Power",
+    title: "Power Distribution",
+    body: "Power distribution, branch circuits, and controls wiring for offices, facilities, and HVAC systems.",
+    footer: "Offices • Facilities",
   },
   {
-    title: "New Installations",
-    description:
-      "Expert installation of new electrical systems tailored to your needs, ensuring top performance and adherence to all safety standards.",
-    image: "/images/services-2.png",
+    img: "/images/projects/new_patient_tower/new-patient-tower-cable-tray-02.webp",
+    alt: "Cable tray carrying color-coded cabling above a doorway at the Children's Hospital of Philadelphia New Patient Tower",
+    badge: "Low-Voltage",
+    kicker: "Infrastructure",
+    title: "Cable Tray & Low-Voltage Systems",
+    body: "Cable tray, security and access control, and nurse call systems.",
+    footer: "Healthcare • Commercial",
   },
   {
-    title: "Electrical Upgrades",
-    description:
-      "Enhance your electrical system with professional upgrades, improving efficiency, capacity, and safety to meet modern demands.",
-    image: "/images/services-3.png",
+    img: "/images/redesign/vintage-edison-bulb-pendant-lights-dark-interior.webp",
+    alt: "Pendant lighting installed in a commercial interior",
+    badge: "Interior • Exterior",
+    kicker: "Lighting",
+    title: "Lighting & Exterior Power",
+    body: "Interior lighting, plus weather-rated power and lighting for outdoor spaces.",
+    footer: "Indoor • Outdoor",
   },
 ];
 
-const WHY_US = [
+const WHY = [
   {
-    icon: "🏆",
-    title: "Quality Material",
-    description:
-      "We use only high-quality materials to ensure durability and safety in every electrical project.",
+    icon: "workspace_premium",
+    title: "Licensed & Accredited",
+    body: "Licensed master electricians and OSHA-trained crews. NEC, NFPA 70E, and local code, every job.",
   },
   {
-    icon: "✅",
-    title: "Accredited",
-    description:
-      "Our team is fully accredited, adhering to industry standards and regulations for top-notch service.",
+    icon: "task_alt",
+    title: "Clean, Code-Compliant Work",
+    body: "Neat installations built to pass inspection and hold up, indoors and out.",
   },
   {
-    icon: "👷",
-    title: "Trained Workers",
-    description:
-      "Our skilled electricians undergo rigorous training to deliver expert solutions with precision and reliability.",
+    icon: "event_available",
+    title: "On Schedule",
+    body: "We finish on time, so your team can move in and get to work.",
   },
   {
-    icon: "🕐",
-    title: "Time Availability",
-    description:
-      "We offer flexible scheduling to accommodate your needs and ensure timely completion of your electrical work.",
-  },
-  {
-    icon: "⚡",
-    title: "Quick Response",
-    description:
-      "Expect fast and efficient responses to all inquiries and service requests, minimizing any downtime.",
-  },
-  {
-    icon: "🤝",
-    title: "Trusted Service",
-    description:
-      "With a solid reputation in the Tri-State area, our trusted service delivers exceptional results and peace of mind.",
+    icon: "domain",
+    title: "Minimal Disruption",
+    body: "Experienced working in occupied offices and active healthcare facilities.",
   },
 ];
 
+// Verbatim client reviews (carried over from the original site).
 const TESTIMONIALS = [
   {
     name: "Jennifer",
@@ -146,522 +91,442 @@ const TESTIMONIALS = [
   },
 ];
 
-function ParallaxCTA() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const imgRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = useCallback(() => {
-    const section = sectionRef.current;
-    const img = imgRef.current;
-    if (!section || !img) return;
-
-    const rect = section.getBoundingClientRect();
-    const viewH = window.innerHeight;
-
-    // Only calculate when section is near the viewport
-    if (rect.bottom < 0 || rect.top > viewH) return;
-
-    // How far the section center is from the viewport center
-    const offset = (rect.top + rect.height / 2 - viewH / 2) * 0.35;
-    img.style.transform = `translateY(${offset}px)`;
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // set initial position
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
-  return (
-    <section ref={sectionRef} className="relative overflow-hidden py-24">
-      {/* Parallax background */}
-      <div ref={imgRef} className="absolute inset-0 scale-125 will-change-transform">
-        <Image
-          src="/images/hero.jpg"
-          alt=""
-          fill
-          className="object-cover"
-          sizes="100vw"
-        />
-      </div>
-      {/* Green overlay */}
-      <div className="absolute inset-0 bg-[#379237]/80" />
-      {/* Content */}
-      <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
-        <h2 className="mb-4 text-3xl font-black text-white md:text-4xl">
-          Don&apos;t Know What To Start With?
-        </h2>
-        <p className="mb-8 text-xl font-semibold text-white/90">
-          Get A Solution For All Electrical Needs
-        </p>
-        <a
-          href="#contact"
-          className="inline-block rounded-full bg-white px-10 py-4 text-lg font-black text-[#54b435] transition-colors hover:bg-[#edfbe2]"
-        >
-          Contact Us Today
-        </a>
-      </div>
-    </section>
-  );
-}
+const btnPrimary =
+  "inline-flex items-center justify-center w-full bg-emerald-600 hover:bg-emerald-700 text-white font-label-md text-label-md uppercase py-space-sm px-space-md rounded-lg transition-colors";
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <>
-      {/* ── Header ─────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-white shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-          {/* Logo */}
-          <a href="#home" className="flex-shrink-0">
-            <Image
-              src="/images/logo.png"
-              alt="Battaglia & Sons Electric"
-              width={222}
-              height={99}
-              priority
-              className="h-14 w-auto"
-            />
-          </a>
-
-          {/* Desktop nav */}
-          <nav className="hidden items-center gap-6 md:flex">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-bold text-gray-700 transition-colors hover:text-[#54b435]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Phone CTA */}
-          <a
-            href="tel:2676933125"
-            className="hidden rounded-full bg-[#54b435] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#379237] md:inline-block"
-          >
-            (267) 693-3125
-          </a>
-
-          {/* Mobile hamburger */}
-          <button
-            className="flex flex-col gap-1.5 md:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span className="block h-0.5 w-6 bg-gray-700" />
-            <span className="block h-0.5 w-6 bg-gray-700" />
-            <span className="block h-0.5 w-6 bg-gray-700" />
-          </button>
+    <div className="flex flex-col w-full">
+      {/* HERO */}
+      <section className="relative w-full bg-slate-900 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          {/* Swap HERO_IMAGE for a high-res (2000px+) company photo when available */}
+          <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover object-[70%_center]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
         </div>
-
-        {/* Mobile menu */}
-        {menuOpen && (
-          <div className="border-t bg-white px-6 py-4 md:hidden">
-            <nav className="flex flex-col gap-4">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="font-bold text-gray-700 hover:text-[#54b435]"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="tel:2676933125"
-                className="mt-2 rounded-full bg-[#54b435] px-5 py-2 text-center font-bold text-white hover:bg-[#379237]"
-              >
-                (267) 693-3125
-              </a>
-            </nav>
+        <div className="relative z-10 max-w-7xl mx-auto px-margin lg:px-margin-desktop pt-space-3xl pb-[7rem] flex flex-col justify-center min-h-[600px]">
+          <div className="inline-flex items-center gap-space-sm bg-white/10 border border-white/20 backdrop-blur-sm px-space-md py-space-xs rounded-full mb-space-lg w-fit max-w-full">
+            <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-label-md text-label-md text-emerald-50 uppercase tracking-wider">
+              Commercial Electrical Contractor • PA • NJ • DE
+            </span>
           </div>
-        )}
-      </header>
-
-      <main>
-        {/* ── Hero ────────────────────────────────────────────────── */}
-        <section
-          id="home"
-          className="relative flex min-h-[600px] items-center justify-start overflow-hidden bg-[#0f172a]"
-        >
-          <Image
-            src="/images/hero.jpg"
-            alt="Electrician at work"
-            fill
-            priority
-            className="object-cover opacity-40"
-            sizes="100vw"
-          />
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-24">
-            <h1 className="mb-4 max-w-xl text-4xl font-black leading-tight text-white md:text-5xl">
-              Electricity Solutions for Your Home
-            </h1>
-            <p className="mb-8 text-lg font-semibold text-[#54b435]">
-              Call us today for a free quote
-            </p>
+          <h1 className="font-display-lg text-display-lg lg:text-[64px] text-white uppercase tracking-tight max-w-3xl lg:leading-[1.05] mb-space-lg">
+            Powering <span className="text-emerald-400">Tri-State</span>{" "}Industry
+          </h1>
+          <p className="font-body-lg text-body-lg text-slate-200 max-w-xl mb-space-xl">
+            Office installations, lighting, power distribution, and low-voltage systems, from a single office to an active hospital tower.
+          </p>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md mb-space-xl">
             <a
-              href="tel:2676933125"
-              className="inline-flex items-center gap-3 rounded-full bg-[#54b435] px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-[#379237]"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-label-md text-label-md uppercase px-space-xl py-space-md rounded-lg text-center transition-colors shadow-md flex items-center justify-center gap-space-xs"
+              href="#rfq-section"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 512 512"
-                className="h-5 w-5 fill-current"
-              >
-                <path d="M511.2 387l-23.25 100.8c-3.266 14.25-15.79 24.22-30.46 24.22C205.2 512 0 306.8 0 54.5c0-14.66 9.969-27.2 24.22-30.45l100.8-23.25C139.7-2.602 154.7 5.018 160.8 18.92l46.52 108.5c5.438 12.78 1.77 27.67-8.98 36.45L144.5 207.1c33.98 69.22 90.26 125.5 159.5 159.5l44.08-53.8c8.688-10.78 23.69-14.51 36.47-8.975l108.5 46.51C506.1 357.2 514.6 372.4 511.2 387z" />
-              </svg>
-              267-693-3125
+              <span>Request An Estimate</span>
+              <Icon name="arrow_forward" className="text-[18px]" />
+            </a>
+            <a
+              className="bg-white/10 hover:bg-white/20 text-white border border-white/40 backdrop-blur-sm font-label-md text-label-md uppercase px-space-xl py-space-md rounded-lg text-center transition-colors flex items-center justify-center gap-space-xs"
+              href="#services-matrix"
+            >
+              <span>Our Services</span>
             </a>
           </div>
-        </section>
-
-        {/* ── About ───────────────────────────────────────────────── */}
-        <section id="about" className="bg-white py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
-                  About Battaglia &amp; Sons
-                </p>
-                <h2 className="mb-6 text-3xl font-black text-gray-900 md:text-4xl">
-                  Electrical Services Professionals
-                </h2>
-                <p className="font-serif text-lg leading-relaxed text-gray-600">
-                  At Battaglia &amp; Sons Electrical Services, we bring
-                  unmatched expertise and dedication to every project. Our team
-                  of skilled professionals, led by an accredited electrician
-                  with a legacy of excellence, is committed to delivering
-                  top-quality electrical solutions. Whether it&apos;s a complex
-                  installation, a critical repair, or an essential upgrade, we
-                  pride ourselves on our attention to detail, reliability, and
-                  customer-focused approach. Trust us to illuminate your space
-                  with precision and care.
-                </p>
-                <div className="mt-8 inline-block rounded border-2 border-[#54b435] px-5 py-2 text-sm font-bold uppercase tracking-wider text-[#54b435]">
-                  Certified Company
-                </div>
-              </div>
-              <div className="relative h-80 overflow-hidden rounded-2xl shadow-xl md:h-[420px]">
-                <Image
-                  src="/images/hero.jpg"
-                  alt="Battaglia & Sons Electrician"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-            </div>
-
-            {/* Stats */}
-            <div className="mt-16 grid grid-cols-2 gap-6 rounded-2xl bg-[#edfbe2] p-8 md:grid-cols-4">
-              <CountUpStat target={20} suffix="+" label="Years In Business" />
-              <CountUpStat target={500} suffix="+" label="Happy Clients" />
-              <CountUpStat target={1000} suffix="+" label="Projects Completed" />
-              <CountUpStat target={100} suffix="%" label="Certified" />
-            </div>
+          <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-sm font-label-md text-label-md text-slate-200">
+            {[
+              ["workspace_premium", "100% Woman Owned"],
+              ["verified_user", "Licensed PA • NJ • DE"],
+              ["engineering", "Master Electricians"],
+            ].map(([icon, text]) => (
+              <span key={text} className="flex items-center gap-space-xs">
+                <Icon name={icon} className="text-emerald-400 text-[18px]" />
+                {text}
+              </span>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── Services ────────────────────────────────────────────── */}
-        <section id="services" className="bg-gray-50 py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
-                Our Services
-              </p>
-              <h2 className="text-3xl font-black text-gray-900 md:text-4xl">
-                We Provide Superior Electrical Services
-              </h2>
-            </div>
-            <div className="grid gap-8 md:grid-cols-3">
-              {SERVICES.map((service) => (
-                <div
-                  key={service.title}
-                  className="overflow-hidden rounded-2xl bg-white shadow-md transition-shadow hover:shadow-xl"
-                >
-                  <div className="relative h-52">
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="mb-3 text-xl font-black text-gray-900">
-                      {service.title}
-                    </h3>
-                    <p className="font-serif leading-relaxed text-gray-600">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Why Choose Us ────────────────────────────────────────── */}
-        <section id="why-us" className="bg-white py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
-                Why Choose Us
-              </p>
-              <h2 className="text-3xl font-black text-gray-900 md:text-4xl">
-                Reasons Choosing Us
-              </h2>
-            </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {WHY_US.map((item) => (
-                <div key={item.title} className="flex gap-4">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#edfbe2] text-2xl">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h3 className="mb-2 text-lg font-black text-gray-900">
-                      {item.title}
-                    </h3>
-                    <p className="font-serif leading-relaxed text-gray-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Testimonials ─────────────────────────────────────────── */}
-        <section id="testimonials" className="bg-gray-50 py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
-                Our Testimonials
-              </p>
-              <h2 className="text-3xl font-black text-gray-900 md:text-4xl">
-                Hear What Our Satisfied Customers Have To Say
-              </h2>
-            </div>
-            <div className="grid gap-8 md:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
-                <div
-                  key={t.name}
-                  className="rounded-2xl bg-white p-8 shadow-md"
-                >
-                  <div className="mb-4 flex text-[#54b435]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <svg
-                        key={i}
-                        className="h-5 w-5 fill-current"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <p className="mb-6 font-serif leading-relaxed text-gray-600">
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  <p className="font-black text-gray-900">
-                    {t.name}{" "}
-                    <span className="font-normal text-gray-500">
-                      — {t.location}
-                    </span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA Banner ───────────────────────────────────────────── */}
-        <ParallaxCTA />
-
-        {/* ── Contact ──────────────────────────────────────────────── */}
-        <section id="contact" className="bg-white py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
-                Location
-              </p>
-              <h2 className="text-3xl font-black text-gray-900 md:text-4xl">
-                Serving the Tri-State Area
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl font-serif text-gray-600">
-                Ready to tackle your electrical needs with precision and care.
-                Whether you&apos;re in Philadelphia, New Jersey, or Delaware,
-                our team is here to provide expert service and solutions. Give us
-                a call or send an email — we will respond promptly to address
-                your needs and schedule your service.
-              </p>
-            </div>
-
-            <div className="grid gap-12 md:grid-cols-2">
-              {/* Contact Info */}
-              <div>
-                <div className="mb-6 flex items-start gap-4">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#edfbe2]">
-                    <svg
-                      className="h-5 w-5 text-[#54b435]"
-                      fill="currentColor"
-                      viewBox="0 0 512 512"
-                    >
-                      <path d="M511.2 387l-23.25 100.8c-3.266 14.25-15.79 24.22-30.46 24.22C205.2 512 0 306.8 0 54.5c0-14.66 9.969-27.2 24.22-30.45l100.8-23.25C139.7-2.602 154.7 5.018 160.8 18.92l46.52 108.5c5.438 12.78 1.77 27.67-8.98 36.45L144.5 207.1c33.98 69.22 90.26 125.5 159.5 159.5l44.08-53.8c8.688-10.78 23.69-14.51 36.47-8.975l108.5 46.51C506.1 357.2 514.6 372.4 511.2 387z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-bold text-gray-900">Phone</p>
-                    <a
-                      href="tel:2676933125"
-                      className="text-[#54b435] hover:underline"
-                    >
-                      267-693-3125
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#edfbe2]">
-                    <svg
-                      className="h-5 w-5 text-[#54b435]"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                      <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-bold text-gray-900">Email</p>
-                    <a
-                      href="mailto:nick@battagliasonselectric.com"
-                      className="text-[#54b435] hover:underline"
-                    >
-                      nick@battagliasonselectric.com
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Reach Out */}
-              <div className="rounded-2xl bg-[#edfbe2] p-8 md:p-10">
-                <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#54b435]">
-                  Get in Touch
-                </p>
-                <h3 className="text-2xl font-black text-gray-900 md:text-3xl">
-                  Reach out today
+      {/* CONVERSION TRIPTYCH */}
+      <section className="w-full bg-white">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop -mt-10 relative z-30 mb-space-2xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 shadow-xl rounded-xl overflow-hidden border border-slate-200">
+            {/* Referrals / Bids */}
+            <div className="relative bg-white p-space-xl flex flex-col justify-between overflow-hidden group min-h-[300px] border-b md:border-b-0 md:border-r border-slate-200">
+              <Image src="/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-20 group-hover:opacity-30 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/60" />
+              <div className="relative z-10">
+                <span className="font-label-sm text-label-sm uppercase text-emerald-700 font-semibold tracking-widest block mb-space-xs">
+                  General Contractors &amp; Facility Partners
+                </span>
+                <h3 className="font-headline-md text-headline-md text-slate-900 tracking-tight uppercase leading-snug">
+                  Send Your
+                  <br />
+                  <span className="text-emerald-600">Referrals</span>{" "}&amp; Bids
                 </h3>
-                <p className="mt-4 font-serif text-gray-600">
-                  Send us an email with a few details about your project and
-                  we&apos;ll get back to you promptly with next steps.
+              </div>
+              <div className="relative z-10 pt-space-lg">
+                <p className="font-body-sm text-body-sm text-slate-600 mb-space-md">
+                  Reliable electrical sub for GCs, developers, and property managers.
+                </p>
+                <a className={btnPrimary} href={mailto(EMAIL_ESTIMATING, "Contractor Referral / Bid Invitation")}>
+                  Partner With Us
+                </a>
+              </div>
+            </div>
+            {/* Onsite Consultation */}
+            <div className="relative bg-emerald-600 p-space-xl flex flex-col justify-between overflow-hidden group min-h-[300px]">
+              <div className="relative z-10">
+                <span className="font-label-sm text-label-sm uppercase text-emerald-100 font-semibold tracking-widest block mb-space-xs">
+                  Offices, Facilities &amp; Job Sites
+                </span>
+                <h3 className="font-headline-md text-headline-md text-white tracking-tight uppercase leading-snug">
+                  Set An Onsite
+                  <br />
+                  <span className="text-emerald-100">Consultation</span>
+                </h3>
+              </div>
+              <div className="relative z-10 pt-space-lg">
+                <p className="font-body-sm text-body-sm text-emerald-50 mb-space-md">
+                  Walk your site with a master electrician.
                 </p>
                 <a
-                  href="mailto:nick@battagliasonselectric.com"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-3 break-all rounded-full bg-[#54b435] px-6 py-4 text-center text-base font-bold text-white transition-colors hover:bg-[#379237] sm:text-lg"
+                  className="inline-flex items-center justify-center w-full bg-white text-emerald-700 hover:bg-emerald-50 font-label-md text-label-md uppercase py-space-sm px-space-md rounded-lg transition-colors font-bold shadow-sm"
+                  href={PHONE_HREF}
                 >
-                  <svg
-                    className="h-5 w-5 flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    aria-hidden="true"
-                  >
-                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                  </svg>
-                  nick@battagliasonselectric.com
+                  Call {PHONE_DISPLAY}
                 </a>
-                <p className="mt-4 text-center text-sm text-gray-500">
-                  Prefer to talk? Call{" "}
-                  <a href="tel:2676933125" className="font-semibold text-[#54b435] hover:underline">
-                    267-693-3125
-                  </a>
+              </div>
+            </div>
+            {/* RFP / Quote */}
+            <div className="relative bg-white p-space-xl flex flex-col justify-between overflow-hidden group min-h-[300px] border-t md:border-t-0 md:border-l border-slate-200">
+              <Image src="/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-20 group-hover:opacity-30 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/60" />
+              <div className="relative z-10">
+                <span className="font-label-sm text-label-sm uppercase text-emerald-700 font-semibold tracking-widest block mb-space-xs">
+                  Projects Big &amp; Small
+                </span>
+                <h3 className="font-headline-md text-headline-md text-slate-900 tracking-tight uppercase leading-snug">
+                  Submit RFP &amp;
+                  <br />
+                  <span className="text-emerald-600">Request Quote</span>
+                </h3>
+              </div>
+              <div className="relative z-10 pt-space-lg">
+                <p className="font-body-sm text-body-sm text-slate-600 mb-space-md">
+                  Send drawings, or just tell us about the job.
                 </p>
+                <a className={btnPrimary} href="#rfq-section">
+                  Request A Quote
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STAT TICKER */}
+      <section className="w-full bg-slate-50 border-y border-slate-200 py-space-xl">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-space-lg">
+            {STATS.map((s) => (
+              <div key={s.label} className={`flex flex-col items-start pl-space-md border-l-2 ${s.accent ? "border-emerald-600" : "border-slate-300"}`}>
+                <span className={`font-display-lg text-[44px] leading-none font-bold tracking-tight ${s.accent ? "text-emerald-600" : "text-slate-900"}`}>
+                  {s.value}
+                </span>
+                <span className="font-label-md text-label-md uppercase text-slate-900 mt-2">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CURRENT PROJECT */}
+      {CURRENT_PROJECT && (
+        <section className="w-full bg-slate-900 py-space-3xl" aria-labelledby="current-project-title">
+          <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+              <div className="lg:col-span-7 grid grid-cols-3 gap-space-sm">
+                <div className="col-span-3 relative h-72 sm:h-96 rounded-xl overflow-hidden bg-slate-800">
+                  <Image
+                    src={CURRENT_PROJECT.cover.src}
+                    alt={CURRENT_PROJECT.cover.alt}
+                    fill
+                    sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
+                    className={`object-cover ${CURRENT_PROJECT.cover.position ?? ""}`}
+                  />
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-emerald-600 text-white font-label-sm text-label-sm uppercase tracking-wider font-semibold px-space-sm py-space-xs rounded">
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    {CURRENT_PROJECT.status}
+                  </span>
+                </div>
+                {CURRENT_PROJECT.gallery?.slice(0, 3).map((img) => (
+                  <div key={img.src} className="relative h-28 sm:h-40 rounded-lg overflow-hidden bg-slate-800">
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 230px, 33vw" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase text-emerald-400 tracking-widest mb-space-xs">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Now On Site
+                </span>
+                <h2 id="current-project-title" className="font-headline-lg text-headline-lg text-white uppercase tracking-tight">
+                  {CURRENT_PROJECT.title}
+                </h2>
+                <p className="font-label-md text-label-md uppercase tracking-wider text-emerald-300 font-semibold mt-space-xs">
+                  {CURRENT_PROJECT.client}
+                  {CURRENT_PROJECT.location && <span className="text-slate-400"> • {CURRENT_PROJECT.location}</span>}
+                </p>
+                <p className="font-body-md text-body-md text-slate-300 leading-relaxed mt-space-md">{CURRENT_PROJECT.body}</p>
+                <ul className="flex flex-wrap gap-space-xs mt-space-lg" aria-label="Scope">
+                  {CURRENT_PROJECT.specs.map((s) => (
+                    <li key={s.label} className="bg-white/10 border border-white/15 text-white font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-space-xs rounded">
+                      {s.value}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-space-xs mt-space-xl bg-emerald-600 hover:bg-emerald-700 text-white font-label-md text-label-md uppercase px-space-lg py-space-sm rounded-lg transition-colors"
+                >
+                  See the Project <Icon name="arrow_forward" className="text-[18px]" />
+                </Link>
               </div>
             </div>
           </div>
         </section>
-      </main>
+      )}
 
-      {/* ── Footer ───────────────────────────────────────────────── */}
-      <footer className="bg-[#0f172a] text-gray-300">
-        <div className="mx-auto max-w-6xl px-6 py-14">
-          <div className="grid gap-10 md:grid-cols-3">
-            {/* About col */}
+      {/* RECENT WORK */}
+      <section className="w-full bg-white pt-space-3xl">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm mb-space-lg">
             <div>
-              <h3 className="mb-4 text-lg font-black text-white">
-                About Battaglia &amp; Sons
-              </h3>
-              <p className="font-serif text-sm leading-relaxed">
-                Battaglia &amp; Sons Electrical Services delivers expert
-                electrical solutions across the Tri-State area. With a rich
-                legacy of craftsmanship and a commitment to safety and
-                reliability, we handle everything from repairs and installations
-                to upgrades with precision and care.
+              <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">Recent Work</span>
+              <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight">On the Job Across the Tri-State</h2>
+              <p className="font-body-md text-body-md text-slate-600 mt-space-xs">Office installations, outdoor power and lighting, and healthcare work.</p>
+            </div>
+            <Link href="/projects" className="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase text-emerald-700 hover:text-emerald-800 shrink-0">
+              View All Projects <Icon name="arrow_forward" className="text-[18px]" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md">
+            {RECENT_WORK.map((w) => (
+              <Link key={w.slug} href="/projects" className="group relative h-96 rounded-xl overflow-hidden bg-slate-900">
+                <Image
+                  src={w.cover.src}
+                  alt={w.cover.alt}
+                  fill
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className={`object-cover ${w.cover.position ?? ""} transition-transform duration-500 group-hover:scale-105`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent" />
+                {w.status && (
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-emerald-600 text-white font-label-sm text-label-sm uppercase tracking-wider font-semibold px-space-sm py-space-xs rounded">
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    {w.status}
+                  </span>
+                )}
+                <div className="absolute bottom-0 left-0 right-0 p-space-lg">
+                  <span className="font-label-sm text-label-sm uppercase tracking-wider text-emerald-300 font-semibold">{w.sector}</span>
+                  <h3 className="font-headline-sm text-headline-sm text-white leading-snug">{w.title}</h3>
+                  <p className="font-body-sm text-body-sm text-slate-200 mt-1 line-clamp-3">{w.summary}</p>
+                  {w.location && (
+                    <span className="font-body-sm text-body-sm text-slate-300 flex items-center gap-1 mt-1">
+                      <Icon name="location_on" className="text-[15px]" />
+                      {w.location}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CAPABILITIES */}
+      <section className="w-full bg-white py-space-3xl" id="services-matrix">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+          <div className="text-center max-w-3xl mx-auto mb-space-xl">
+            <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">What We Do</span>
+            <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight">Our Electrical Services</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+            {CAPABILITIES.map((c) => (
+              <Link
+                key={c.title}
+                href={QUOTE_HREF}
+                className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden flex flex-col group hover:bg-white hover:shadow-lg hover:border-emerald-600 transition-all"
+              >
+                <div className="relative w-full h-56 overflow-hidden">
+                  <Image src={c.img} alt={c.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute top-space-sm left-space-sm bg-white/95 backdrop-blur-sm border border-slate-200 px-space-sm py-space-xs rounded font-label-sm text-label-sm text-slate-900 uppercase tracking-wider font-semibold">
+                    {c.badge}
+                  </div>
+                </div>
+                <div className="p-space-lg flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-space-xs mb-space-xs">
+                      <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                      <span className="font-label-sm text-label-sm text-slate-500 uppercase font-semibold">{c.kicker}</span>
+                    </div>
+                    <h3 className="font-headline-sm text-headline-sm text-slate-900 uppercase mb-space-sm">{c.title}</h3>
+                    <p className="font-body-sm text-body-sm text-slate-600 leading-relaxed">{c.body}</p>
+                  </div>
+                  <div className="mt-space-lg pt-space-md border-t border-slate-200 flex items-center justify-between font-label-md text-label-md text-emerald-600">
+                    <span className="uppercase">{c.footer}</span>
+                    <Icon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="w-full bg-slate-50 border-t border-slate-200 py-space-3xl">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+            <div className="lg:col-span-5">
+              <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">
+                Licensed • Insured • Master Electricians
+              </span>
+              <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight mb-space-md">Why Clients Partner With Us</h2>
+              <p className="font-body-md text-body-md text-slate-600 mb-space-lg leading-relaxed">
+                100% woman-owned leadership, with licensed master electricians in the field.
               </p>
-            </div>
-
-            {/* Services col */}
-            <div>
-              <h3 className="mb-4 text-lg font-black text-white">
-                Our Services
-              </h3>
-              <ul className="space-y-2 text-sm">
-                {[
-                  "Electrical Repairs",
-                  "Electrical Inspections",
-                  "Panel Inspections",
-                  "Wiring Installations",
-                ].map((s) => (
-                  <li key={s}>
-                    <a
-                      href="#services"
-                      className="transition-colors hover:text-[#54b435]"
-                    >
-                      {s}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact col */}
-            <div>
-              <h3 className="mb-4 text-lg font-black text-white">
-                Free Estimate
-              </h3>
-              <div className="space-y-3 text-sm">
-                <p>
-                  <span className="font-bold text-white">Call Us: </span>
-                  <a href="tel:2676933125" className="hover:text-[#54b435]">
-                    +1 267-693-3125
-                  </a>
-                </p>
-                <p>
-                  <span className="font-bold text-white">Email: </span>
-                  <a
-                    href="mailto:nick@battagliasonselectric.com"
-                    className="hover:text-[#54b435]"
-                  >
-                    nick@battagliasonselectric.com
-                  </a>
-                </p>
+              <div className="relative h-72 lg:h-80 rounded-xl overflow-hidden shadow-sm mb-space-lg">
+                <Image
+                  src="/images/projects/union_roofing_office/union-roofing-conference-room-ceiling-pendant-01.webp"
+                  alt="Recessed square downlights and a linear pendant beneath a wood-slat ceiling panel at Union Roofing"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover object-[50%_40%]"
+                />
               </div>
+              <div className="flex flex-wrap gap-space-xs font-label-sm text-label-sm text-slate-700 font-semibold">
+                {["100% WOMAN OWNED", "PA LICENSED", "NJ CONTRACTOR", "DE CERTIFIED", "NECA • IBEW NETWORK"].map((t) => (
+                  <span key={t} className="bg-white border border-slate-200 rounded px-space-sm py-space-xs">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+              {WHY.map((w) => (
+                <div key={w.title} className="bg-white border border-slate-200 rounded-xl p-space-lg shadow-sm">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-space-md">
+                    <Icon name={w.icon} className="text-[22px]" />
+                  </div>
+                  <h4 className="font-headline-sm text-headline-sm text-slate-900 uppercase text-[18px] mb-space-xs">{w.title}</h4>
+                  <p className="font-body-sm text-body-sm text-slate-600">{w.body}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Copyright bar */}
-        <div className="border-t border-white/10 py-5 text-center text-sm text-gray-500">
-          © {new Date().getFullYear()} Battaglia &amp; Sons Electric. All rights
-          reserved.
+      {/* PHOTO STRIP */}
+      <section className="w-full grid grid-cols-1 sm:grid-cols-3" aria-label="Field work photos">
+        {[
+          ["/images/redesign/electrician-on-ladder-installing-pendant-light-fixture.webp", "Electrician on a ladder installing pendant light fixtures"],
+          ["/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.webp", "Electrician wiring an outdoor electrical panel"],
+          ["/images/redesign/electrician-team-inspecting-industrial-control-panel-warehouse.webp", "Crew inspecting an industrial control panel"],
+        ].map(([src, alt]) => (
+          <div key={src} className="relative h-56 sm:h-72 overflow-hidden">
+            <Image src={src} alt={alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover object-[center_15%]" />
+          </div>
+        ))}
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="w-full bg-white border-t border-slate-200 py-space-3xl">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl">
+            <div>
+              <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">Verified Track Record</span>
+              <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight">Client Testimonials</h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.name} className="bg-slate-50 border border-slate-200 rounded-xl p-space-xl flex flex-col justify-between shadow-sm">
+                <div>
+                  <div className="flex items-center gap-1 text-emerald-500 mb-space-md" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Icon key={i} name="star" className="text-[20px] [font-variation-settings:'FILL'_1]" />
+                    ))}
+                  </div>
+                  <blockquote className="font-headline-sm text-headline-sm text-slate-900 mb-space-md leading-relaxed text-[17px] font-medium">
+                    “{t.text}”
+                  </blockquote>
+                </div>
+                <figcaption className="pt-space-md border-t border-slate-200">
+                  <span className="font-headline-sm text-headline-sm text-slate-900 block text-[16px]">{t.name}</span>
+                  <span className="font-label-sm text-label-sm text-emerald-700 uppercase font-semibold">{t.location}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
-      </footer>
-    </>
+      </section>
+
+      {/* RFP / QUOTE FORM */}
+      <section className="w-full bg-slate-50 border-t border-slate-200 py-space-3xl" id="rfq-section">
+        <div className="max-w-7xl mx-auto px-margin lg:px-margin-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+            <div className="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <span className="font-label-md text-label-md uppercase text-emerald-600 tracking-widest block mb-space-xs">Estimates &amp; Quotes</span>
+                <h2 className="font-headline-lg text-headline-lg text-slate-900 uppercase tracking-tight mb-space-md">Submit an RFP • Request A Quote</h2>
+                <p className="font-body-md text-body-md text-slate-600 mb-space-xl leading-relaxed">
+                  Whether it&apos;s new lighting for your office or a full bid package, send drawings, specs, or a quick description of the job. We&apos;ll get back to you fast.
+                </p>
+                <div className="space-y-space-md mb-space-xl">
+                  <div className="flex items-start gap-space-md p-space-md bg-white border border-slate-200 rounded-xl shadow-sm">
+                    <Icon name="call" className="text-emerald-600 text-[24px] mt-0.5" />
+                    <div>
+                      <span className="font-label-sm text-label-sm uppercase text-slate-500 block">Direct Telephone</span>
+                      <a className="font-headline-sm text-headline-sm text-slate-900 hover:text-emerald-600 transition-colors" href={PHONE_HREF}>
+                        {PHONE_DISPLAY}
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-space-md p-space-md bg-white border border-slate-200 rounded-xl shadow-sm">
+                    <Icon name="mail" className="text-emerald-600 text-[24px] mt-0.5" />
+                    <div className="min-w-0">
+                      <span className="font-label-sm text-label-sm uppercase text-slate-500 block">Principal Inquiries • Marissa Battaglia</span>
+                      <a className="font-headline-sm text-headline-sm text-slate-900 hover:text-emerald-600 transition-colors text-[18px] break-all" href={mailto(EMAIL_PRIMARY)}>
+                        {EMAIL_PRIMARY}
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-space-md p-space-md bg-white border border-slate-200 rounded-xl shadow-sm">
+                    <Icon name="map" className="text-emerald-600 text-[24px] mt-0.5" />
+                    <div>
+                      <span className="font-label-sm text-label-sm uppercase text-slate-500 block">Regional Headquarters &amp; Coverage</span>
+                      <p className="font-body-md text-body-md text-slate-900">
+                        Greater Philadelphia Metro • Southern &amp; Central New Jersey • Northern Delaware
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="p-space-md bg-emerald-50 border border-emerald-200 rounded-xl font-label-sm text-label-sm text-emerald-900 flex items-center gap-space-sm">
+                <Icon name="verified" className="text-emerald-600 text-[18px]" />
+                <span>All estimates backed by licensed master electrician reviews within 24 business hours.</span>
+              </div>
+            </div>
+            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-space-lg sm:p-space-xl shadow-lg">
+              <RfqForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
