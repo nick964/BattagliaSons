@@ -159,6 +159,31 @@ export default function ProjectModal({
             </h2>
             <p className="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold mb-space-md">Client: {project.client}</p>
             <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">{project.body}</p>
+            {project.video && (
+              <div className="mb-space-lg">
+                <div className="flex items-center gap-space-xs font-label-md text-label-md uppercase text-on-surface font-bold tracking-wider mb-space-xs">
+                  <Icon name="play_circle" className="text-[18px] text-primary" />
+                  Walkthrough Video
+                </div>
+                {/* Instagram's embed is a 4:5 video plus ~210px of header/footer chrome, so size it from the width. */}
+                <div className="@container rounded-lg overflow-hidden border border-surface-container-high bg-surface-container-low">
+                  <iframe
+                    src={`${project.video.instagram}embed/`}
+                    title={`${project.client} walkthrough video on Instagram`}
+                    loading="lazy"
+                    allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="block w-full h-[calc(125cqw+212px)] border-0"
+                  />
+                </div>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+                  Video by{" "}
+                  <a href={project.video.instagram} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">
+                    @{project.video.credit}
+                  </a>
+                </p>
+              </div>
+            )}
             <dl className="space-y-space-xs text-body-sm font-body-sm text-on-surface mb-space-lg">
               {project.specs.map((s) => (
                 <div key={s.label} className="flex items-center justify-between gap-space-sm py-1.5 bg-surface-container-low px-space-sm rounded">

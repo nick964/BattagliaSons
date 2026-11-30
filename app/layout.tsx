@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Battaglia & Sons Electric",
   },
   description:
-    "100% woman-owned commercial & industrial electrical contractor serving Philadelphia and the Tri-State area (PA, NJ, DE). Office electrical installations, lighting, power distribution, and low-voltage systems. Call 267-693-3125.",
+    "100% woman-owned commercial & industrial electrical contractor serving Philadelphia and the Tri-State area (PA, NJ, DE). Office electrical installations, lighting, power distribution, and low-voltage systems. Call 215-850-6640.",
 };
 
 export default function RootLayout({

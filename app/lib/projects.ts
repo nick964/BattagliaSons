@@ -37,6 +37,11 @@ export type Project = {
   cover: ProjectImage;
   /** Extra photos for the /projects gallery. */
   gallery?: ProjectImage[];
+  /**
+   * Instagram reel shown in the project pop-up via Instagram's embed (loads only
+   * when the pop-up is open). `credit` is the account that made the video.
+   */
+  video?: { instagram: string; credit: string };
   specs: { label: string; value: string; accent?: boolean }[];
   footerIcon: string;
   footer: string;
@@ -207,6 +212,7 @@ export const PROJECTS: Project[] = [
         alt: "LED high-bay fixtures mounted to the steel roof structure of the Union Roofing warehouse",
       },
     ],
+    video: { instagram: "https://www.instagram.com/reel/DJaXkVlOnyv/", credit: "cjackson_contractors" },
     specs: [
       { label: "Scope", value: "Power & Lighting" },
       { label: "Delivery", value: "On Schedule" },

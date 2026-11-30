@@ -95,6 +95,7 @@ function Footer({ p, onOpen }: { p: Project; onOpen: OnOpen }) {
         className="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase tracking-wider font-bold text-on-surface hover:text-primary transition-colors"
       >
         View Project{photos > 1 ? ` · ${photos} Photos` : ""}
+        {p.video ? " + Video" : ""}
         <Icon name="arrow_forward" className="text-[16px]" />
       </button>
     </div>

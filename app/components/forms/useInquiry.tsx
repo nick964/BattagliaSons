@@ -19,7 +19,7 @@ export function useInquiry(source: string) {
     try {
       const res = await fetch("/api/quote", { method: "POST", body: data });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Something went wrong. Please call 267-693-3125.");
+      if (!res.ok) throw new Error(json.error || "Something went wrong. Please call 215-850-6640.");
       form.reset();
       setStatus({ state: "sent" });
     } catch (err) {
