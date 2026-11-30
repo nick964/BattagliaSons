@@ -168,7 +168,7 @@ export default function ProjectsPage() {
         <div className="max-w-7xl mx-auto px-margin">
           <div className="bg-primary rounded-xl p-space-lg sm:p-space-xl text-on-primary relative overflow-hidden shadow-md">
             <Image
-              src="/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.png"
+              src="/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.webp"
               alt=""
               fill
               sizes="(min-width: 1280px) 1280px, 100vw"

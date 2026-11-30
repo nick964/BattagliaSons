@@ -193,7 +193,7 @@ export default function AboutPage() {
         {[
           {
             src: "/images/projects/new_patient_tower/new-patient-tower-conduit-corridor-01.webp",
-            alt: "Parallel conduit runs sweeping overhead through an unfinished corridor at the CHOP New Patient Tower",
+            alt: "Parallel conduit runs sweeping overhead through an unfinished corridor at the Children's Hospital of Philadelphia New Patient Tower",
             position: "object-[50%_30%]",
           },
           {
@@ -203,7 +203,7 @@ export default function AboutPage() {
           },
           {
             src: "/images/projects/new_patient_tower/new-patient-tower-cable-tray-02.webp",
-            alt: "Cable tray carrying color-coded cabling above a doorway at the CHOP New Patient Tower",
+            alt: "Cable tray carrying color-coded cabling above a doorway at the Children's Hospital of Philadelphia New Patient Tower",
             position: "object-[50%_40%]",
           },
         ].map(({ src, alt, position }) => (

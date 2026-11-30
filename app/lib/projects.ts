@@ -53,7 +53,7 @@ const UNION = "/images/projects/union_roofing_office";
 export const PROJECTS: Project[] = [
   {
     slug: "chop-new-patient-tower",
-    title: "CHOP New Patient Tower",
+    title: "New Patient Tower",
     client: "Children's Hospital of Philadelphia",
     category: "healthcare",
     sector: "Healthcare",
@@ -61,27 +61,27 @@ export const PROJECTS: Project[] = [
     status: "Current Project",
     featured: true,
     body: "Battaglia & Sons is currently on site at Children's Hospital of Philadelphia's new patient tower, delivering critical electrical and low-voltage infrastructure for one of the region's most significant healthcare builds. Our scope includes cable tray installation to carry the tower's power and data backbone, low-voltage security and access control systems, and nurse call systems that connect patients directly with their care teams. It's work where precision, code compliance, and coordination with other trades are non-negotiable.",
-    summary: "Cable tray, low-voltage security and access control, and nurse call systems for CHOP's new patient tower.",
+    summary: "Cable tray, low-voltage security and access control, and nurse call systems for Children's Hospital of Philadelphia's new patient tower.",
     cover: {
       src: `${TOWER}/new-patient-tower-cable-tray-03.webp`,
-      alt: "Wire-mesh cable tray mounted along a corridor wall inside the CHOP New Patient Tower during construction",
+      alt: "Wire-mesh cable tray mounted along a corridor wall inside the Children's Hospital of Philadelphia New Patient Tower during construction",
     },
     gallery: [
       {
         src: `${TOWER}/new-patient-tower-conduit-corridor-01.webp`,
-        alt: "Parallel conduit runs sweeping overhead through an unfinished corridor at the CHOP New Patient Tower",
+        alt: "Parallel conduit runs sweeping overhead through an unfinished corridor at the Children's Hospital of Philadelphia New Patient Tower",
       },
       {
         src: `${TOWER}/new-patient-tower-cable-tray-01.webp`,
-        alt: "Wire-mesh cable tray hung beneath ductwork and copper piping at the CHOP New Patient Tower",
+        alt: "Wire-mesh cable tray hung beneath ductwork and copper piping at the Children's Hospital of Philadelphia New Patient Tower",
       },
       {
         src: `${TOWER}/new-patient-tower-cable-tray-02.webp`,
-        alt: "Cable tray carrying color-coded cabling above a doorway at the CHOP New Patient Tower",
+        alt: "Cable tray carrying color-coded cabling above a doorway at the Children's Hospital of Philadelphia New Patient Tower",
       },
       {
         src: `${TOWER}/new-patient-tower-conduit-bends-01.webp`,
-        alt: "Bank of large conduits bending down alongside a fire-rated wall at the CHOP New Patient Tower",
+        alt: "Bank of large conduits bending down alongside a fire-rated wall at the Children's Hospital of Philadelphia New Patient Tower",
       },
     ],
     specs: [
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "chop-morgan-center-vrf",
-    title: "CHOP Morgan Center — VRF Installation",
+    title: "Morgan Center — VRF Installation",
     client: "Children's Hospital of Philadelphia",
     category: "healthcare",
     sector: "Healthcare",
@@ -103,17 +103,17 @@ export const PROJECTS: Project[] = [
     summary: "Power distribution and controls wiring for a new VRF HVAC system in an active pediatric facility.",
     cover: {
       src: "/images/projects/morgan_center/morgan-center-lab-conduit-01.webp",
-      alt: "Conduit run down a white wall to a wall-mounted device in a lab space at CHOP's Morgan Center",
+      alt: "Conduit run down a white wall to a wall-mounted device in a lab space at Children's Hospital of Philadelphia's Morgan Center",
       position: "object-[50%_72%]",
     },
     gallery: [
       {
         src: "/images/projects/morgan_center/morgan-center-lab-conduit-02.webp",
-        alt: "Conduit dropping from the ceiling to a wall-mounted sensor beside lab shelving at CHOP's Morgan Center",
+        alt: "Conduit dropping from the ceiling to a wall-mounted sensor beside lab shelving at Children's Hospital of Philadelphia's Morgan Center",
       },
       {
         src: "/images/projects/morgan_center/morgan-center-gas-monitor-03.webp",
-        alt: "Conduit and flexible cable feeding a wall-mounted gas monitor and junction box at CHOP's Morgan Center",
+        alt: "Conduit and flexible cable feeding a wall-mounted gas monitor and junction box at Children's Hospital of Philadelphia's Morgan Center",
       },
     ],
     specs: [
@@ -210,6 +210,10 @@ export const PROJECTS: Project[] = [
       {
         src: `${UNION}/union-roofing-warehouse-high-bay-lights-01.webp`,
         alt: "LED high-bay fixtures mounted to the steel roof structure of the Union Roofing warehouse",
+      },
+      {
+        src: `${UNION}/union-roofing-warehouse-high-bay-lights-02.webp`,
+        alt: "LED high-bay lights and conduit runs across the open steel-joist ceiling of the Union Roofing warehouse",
       },
     ],
     video: { instagram: "https://www.instagram.com/reel/DJaXkVlOnyv/", credit: "cjackson_contractors" },

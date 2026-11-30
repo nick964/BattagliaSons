@@ -5,7 +5,7 @@ import RfqForm from "./components/forms/RfqForm";
 import { EMAIL_PRIMARY, EMAIL_ESTIMATING, PHONE_DISPLAY, PHONE_HREF, QUOTE_HREF, mailto } from "./lib/site";
 import { PROJECTS } from "./lib/projects";
 
-const HERO_IMAGE = "/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.png";
+const HERO_IMAGE = "/images/redesign/electricians-on-scissor-lift-installing-overhead-lighting-commercial-buildout.webp";
 
 // The in-progress featured project gets its own "Now On Site" section; Recent Work shows the rest.
 const CURRENT_PROJECT = PROJECTS.find((p) => p.featured && p.status);
@@ -21,7 +21,7 @@ const STATS = [
 // Trimmed to work backed by real projects (see app/lib/projects.ts).
 const CAPABILITIES = [
   {
-    img: "/images/redesign/electrician-bending-conduit-with-pipe-bender-construction-site.png",
+    img: "/images/redesign/electrician-bending-conduit-with-pipe-bender-construction-site.webp",
     alt: "Electrician bending conduit on a commercial construction site",
     badge: "Commercial • Healthcare",
     kicker: "Power",
@@ -31,7 +31,7 @@ const CAPABILITIES = [
   },
   {
     img: "/images/projects/new_patient_tower/new-patient-tower-cable-tray-02.webp",
-    alt: "Cable tray carrying color-coded cabling above a doorway at the CHOP New Patient Tower",
+    alt: "Cable tray carrying color-coded cabling above a doorway at the Children's Hospital of Philadelphia New Patient Tower",
     badge: "Low-Voltage",
     kicker: "Infrastructure",
     title: "Cable Tray & Low-Voltage Systems",
@@ -39,7 +39,7 @@ const CAPABILITIES = [
     footer: "Healthcare • Commercial",
   },
   {
-    img: "/images/redesign/vintage-edison-bulb-pendant-lights-dark-interior.jpg",
+    img: "/images/redesign/vintage-edison-bulb-pendant-lights-dark-interior.webp",
     alt: "Pendant lighting installed in a commercial interior",
     badge: "Interior • Exterior",
     kicker: "Lighting",
@@ -154,7 +154,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 shadow-xl rounded-xl overflow-hidden border border-slate-200">
             {/* Referrals / Bids */}
             <div className="relative bg-white p-space-xl flex flex-col justify-between overflow-hidden group min-h-[300px] border-b md:border-b-0 md:border-r border-slate-200">
-              <Image src="/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.png" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-20 group-hover:opacity-30 transition-opacity" />
+              <Image src="/images/redesign/electrician-foreman-reviewing-blueprints-commercial-job-site.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-20 group-hover:opacity-30 transition-opacity" />
               <div className="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/60" />
               <div className="relative z-10">
                 <span className="font-label-sm text-label-sm uppercase text-emerald-700 font-semibold tracking-widest block mb-space-xs">
@@ -201,7 +201,7 @@ export default function Home() {
             </div>
             {/* RFP / Quote */}
             <div className="relative bg-white p-space-xl flex flex-col justify-between overflow-hidden group min-h-[300px] border-t md:border-t-0 md:border-l border-slate-200">
-              <Image src="/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.jpg" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-20 group-hover:opacity-30 transition-opacity" />
+              <Image src="/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover opacity-20 group-hover:opacity-30 transition-opacity" />
               <div className="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/60" />
               <div className="relative z-10">
                 <span className="font-label-sm text-label-sm uppercase text-emerald-700 font-semibold tracking-widest block mb-space-xs">
@@ -433,9 +433,9 @@ export default function Home() {
       {/* PHOTO STRIP */}
       <section className="w-full grid grid-cols-1 sm:grid-cols-3" aria-label="Field work photos">
         {[
-          ["/images/redesign/electrician-on-ladder-installing-pendant-light-fixture.jpg", "Electrician on a ladder installing pendant light fixtures"],
-          ["/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.jpg", "Electrician wiring an outdoor electrical panel"],
-          ["/images/redesign/electrician-team-inspecting-industrial-control-panel-warehouse.png", "Crew inspecting an industrial control panel"],
+          ["/images/redesign/electrician-on-ladder-installing-pendant-light-fixture.webp", "Electrician on a ladder installing pendant light fixtures"],
+          ["/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.webp", "Electrician wiring an outdoor electrical panel"],
+          ["/images/redesign/electrician-team-inspecting-industrial-control-panel-warehouse.webp", "Crew inspecting an industrial control panel"],
         ].map(([src, alt]) => (
           <div key={src} className="relative h-56 sm:h-72 overflow-hidden">
             <Image src={src} alt={alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover object-[center_15%]" />

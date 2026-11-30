@@ -22,7 +22,7 @@ const HEAVY_SERVICES = [
   {
     num: "01",
     icon: "account_tree",
-    img: "/images/redesign/two-electricians-terminating-cables-generator-transformer-yard.png",
+    img: "/images/redesign/two-electricians-terminating-cables-generator-transformer-yard.webp",
     alt: "Electricians terminating feeder cables beside a pad-mount transformer",
     tag: "480V/277V • Up to 13,800V",
     title: "Power Distribution & Utility Interconnection",
@@ -36,7 +36,7 @@ const HEAVY_SERVICES = [
   {
     num: "02",
     icon: "tune",
-    img: "/images/redesign/gloved-hands-testing-control-panel-contactors-multimeter-probes.jpg",
+    img: "/images/redesign/gloved-hands-testing-control-panel-contactors-multimeter-probes.webp",
     alt: "Testing motor control contactors with meter probes",
     tag: "NFPA 70E Arc Mitigation",
     title: "Switchgear & Motor Control Centers (MCC)",
@@ -53,7 +53,7 @@ const PILLARS = [
   {
     num: "03",
     icon: "lightbulb",
-    img: "/images/redesign/vintage-edison-bulb-pendant-lights-dark-interior.jpg",
+    img: "/images/redesign/vintage-edison-bulb-pendant-lights-dark-interior.webp",
     title: "Architectural & Commercial Lighting",
     body: "Industrial high-bay LED overhauls, DALI & 0-10V dimming loops, daylight harvesting sensors, and centralized automated controls for energy rebate optimization.",
     deliverables: "Photometric studies, ASHRAE 90.1, DLC Certified fixtures",
@@ -61,7 +61,7 @@ const PILLARS = [
   {
     num: "04",
     icon: "electrical_services",
-    img: "/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.jpg",
+    img: "/images/redesign/electrician-wiring-outdoor-electrical-panel-screwdriver.webp",
     title: "Critical Power & Backup Systems",
     body: "Complete emergency power plants: Automatic Transfer Switches (ATS), synchronized multi-megawatt diesel/gas generators, and double-conversion UPS battery rooms.",
     deliverables: "NEC 700/701 compliance, ATS maintenance, load-bank testing",
@@ -69,7 +69,7 @@ const PILLARS = [
   {
     num: "05",
     icon: "thermostat",
-    img: "/images/redesign/female-electrician-testing-high-voltage-switchgear-multimeter.png",
+    img: "/images/redesign/female-electrician-testing-high-voltage-switchgear-multimeter.webp",
     title: "Safety Audits & Thermography",
     body: "Predictive infrared thermographic scans to pinpoint high-resistance loose connections, harmonic distortion tracking, and arc-flash incident energy studies.",
     deliverables: "Insurance-grade FLIR reports, arc hazard warning labeling",

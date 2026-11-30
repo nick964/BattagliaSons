@@ -247,7 +247,7 @@ export default function SafetyPage() {
               <div className="space-y-space-md">
                 <div className="relative h-64 rounded-xl overflow-hidden shadow-sm">
                   <Image
-                    src="/images/redesign/gloved-hands-testing-control-panel-contactors-multimeter-probes.jpg"
+                    src="/images/redesign/gloved-hands-testing-control-panel-contactors-multimeter-probes.webp"
                     alt="Gloved electrician verifying a de-energized control panel with meter probes"
                     fill
                     sizes="(min-width: 1024px) 25vw, 50vw"

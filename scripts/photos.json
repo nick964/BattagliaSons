@@ -198,6 +198,21 @@
             0.94
           ],
           "contrast": 1.06
+        },
+        "16255A08-0DBE-4919-8191-5BB2459F22A5.jpeg": {
+          "name": "union-roofing-warehouse-high-bay-lights-02",
+          "crop": [
+            0,
+            0,
+            1,
+            0.5
+          ],
+          "contrast": 1.04
+        },
+        "77D63671-00CE-49BF-9050-75CEB5795906.jpeg": {
+          "name": "union-roofing-warehouse-high-bay-lights-03",
+          "hold": true,
+          "reason": "worker in frame"
         }
       }
     }
