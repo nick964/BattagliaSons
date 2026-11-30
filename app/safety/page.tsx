@@ -175,7 +175,7 @@ export default function SafetyPage() {
                 <div className="relative h-64 rounded-xl overflow-hidden shadow-sm">
                   <Image
                     src="/images/projects/morgan_center/morgan-center-gas-monitor-03.webp"
-                    alt="Conduit and flexible cable feeding a wall-mounted gas monitor and junction box at Children's Hospital of Philadelphia's Morgan Center"
+                    alt="Conduit and flexible cable feeding a wall-mounted O2 gas monitor and junction box at Children's Hospital of Philadelphia's Morgan Center"
                     fill
                     sizes="(min-width: 1024px) 25vw, 50vw"
                     className="object-cover"

@@ -8,7 +8,7 @@ import { EMAIL_ESTIMATING, PHONE_DISPLAY, PHONE_HREF, mailto } from "../lib/site
 export const metadata: Metadata = {
   title: "Projects & Portfolio",
   description:
-    "Recent and current electrical projects in Philadelphia: office installations, exterior power and lighting, HVAC power and controls, and low-voltage systems at Children's Hospital of Philadelphia.",
+    "Recent and current electrical projects in Philadelphia: office installations, exterior power and lighting, O2 sensor installation, and low-voltage systems at Children's Hospital of Philadelphia.",
 };
 
 const METRIC_RIBBON = [
@@ -42,7 +42,7 @@ const WORK_TYPES = [
   ["Exterior power & lighting", "Delaware River Waterfront Corporation"],
   ["Cable tray & conduit", "Children's Hospital of Philadelphia New Patient Tower"],
   ["Low-voltage: security, access control & nurse call", "Children's Hospital of Philadelphia New Patient Tower"],
-  ["HVAC power & controls wiring", "Morgan Center VRF installation"],
+  ["O2 sensor installation", "Morgan Center, Children's Hospital of Philadelphia"],
 ];
 
 export default function ProjectsPage() {
